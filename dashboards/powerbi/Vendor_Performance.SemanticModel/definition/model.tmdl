@@ -16,3 +16,7 @@ ref table 'Slow Days'
 ref table 'Clearance %'
 ref table 'Discount %'
 ref table Metric
+
+queryGroup Parameters
+
+	annotation PBI_QueryGroupOrder = 0
