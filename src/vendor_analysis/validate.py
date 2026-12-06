@@ -25,6 +25,12 @@ class Report:
         return "\n".join(lines)
 
 
+def close(a: float, b: float) -> bool:
+    """Equal to the cent, or to one part in a billion for large totals (sums of millions of
+    rows differ in the last digits depending on the order the machine adds them)."""
+    return abs(a - b) <= max(0.01, 1e-9 * abs(a))
+
+
 def run(con: duckdb.DuckDBPyConnection, expected_rows: dict | None = None) -> Report:
     """Run every check. The summary tables must already exist (db.build_summaries)."""
     r = Report()
@@ -42,16 +48,16 @@ def run(con: duckdb.DuckDBPyConnection, expected_rows: dict | None = None) -> Re
 
     raw_sales = one("SELECT SUM(SalesDollars) FROM sales")
     sum_sales = one("SELECT SUM(sales_dollars) FROM vendor_brand_summary")
-    r.check("summary keeps every sales dollar", abs(raw_sales - sum_sales) < 0.01, f"${sum_sales:,.2f}")
+    r.check("summary keeps every sales dollar", close(raw_sales, sum_sales), f"${sum_sales:,.2f}")
 
     raw_purch = one("SELECT SUM(Dollars) FROM purchases WHERE PurchasePrice > 0")
     sum_purch = one("SELECT SUM(purchase_dollars) FROM vendor_brand_summary")
-    r.check("summary keeps every purchase dollar", abs(raw_purch - sum_purch) < 0.01, f"${sum_purch:,.2f}")
+    r.check("summary keeps every purchase dollar", close(raw_purch, sum_purch), f"${sum_purch:,.2f}")
 
     raw_freight = one("""SELECT SUM(Freight) FROM vendor_invoice
                          WHERE VendorNumber IN (SELECT VendorNumber FROM purchases WHERE PurchasePrice > 0)""")
     sum_freight = one("SELECT SUM(freight_allocated) FROM vendor_brand_summary")
-    r.check("freight is allocated once, not repeated per brand", abs(raw_freight - sum_freight) < 0.01,
+    r.check("freight is allocated once, not repeated per brand", close(raw_freight, sum_freight),
             f"${sum_freight:,.2f}")
 
     missing_cost = one("SELECT COUNT(*) FROM vendor_brand_summary WHERE unit_cost IS NULL AND sales_qty > 0")
@@ -64,7 +70,7 @@ def run(con: duckdb.DuckDBPyConnection, expected_rows: dict | None = None) -> Re
     r.check("gross profit = sales - cost of goods sold", gp_ok < 1e-6)
 
     vendor_total = one("SELECT SUM(sales_dollars) FROM vendor_summary")
-    r.check("vendor summary adds up to the product summary", abs(vendor_total - sum_sales) < 0.01)
+    r.check("vendor summary adds up to the product summary", close(vendor_total, sum_sales))
     return r
 
 

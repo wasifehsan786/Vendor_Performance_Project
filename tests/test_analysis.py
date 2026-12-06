@@ -81,3 +81,9 @@ def test_validation_passes_on_consistent_data(con, expected_rows):
 def test_validation_catches_wrong_row_counts(con, expected_rows):
     wrong = dict(expected_rows, sales=999)
     assert not validate.run(con, wrong).ok
+
+
+def test_dollar_checks_tolerate_float_rounding_on_large_totals():
+    assert validate.close(452_062_952.02, 452_062_952.05)      # 3 cents in $452M: rounding
+    assert not validate.close(452_062_952.02, 452_062_960.00)  # $8: a real difference
+    assert not validate.close(100.00, 100.02)
