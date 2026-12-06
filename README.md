@@ -50,7 +50,7 @@ A retailer buys from about 130 vendors, sells over 11,000 products in 80 stores,
 | 4 | **Manage the top vendors as strategic partners** with backup suppliers for their best-selling brands. | Reduces supply risk on 65% of purchases. |
 | 5 | **Order slow vendors' lines in smaller, more frequent batches.** | The slowest vendors hold 6–17 months of stock against a typical 2½ months. |
 
-Full analysis with charts: [notebook 03](notebooks/03_vendor_performance_analysis.ipynb). Stakeholders, user stories and KPI definitions: [requirements](docs/requirements.md).
+Full analysis with charts: [notebook 03](notebooks/03_vendor_performance_analysis.ipynb). Stakeholders, user stories and KPI definitions: [requirements](docs/requirements.md). Every table and column: [data dictionary and ERD](docs/data_dictionary.md).
 
 | Cash tied up in slow stock | Bulk buying: no discount, only product mix |
 |---|---|
@@ -130,7 +130,7 @@ src/vendor_analysis/ the pipeline, metrics, data checks and chart style
 notebooks/           01 data quality · 02 SQL summary tables · 03 analysis and recommendations
 dashboard/           Streamlit app (4 pages)
 tests/               unit tests on a hand-checked toy dataset, and dashboard tests
-docs/                requirements (stakeholders, user stories, KPIs, process map)
+docs/                requirements (stakeholders, user stories, KPIs, process map) and data dictionary with ERD
 images/              charts used in this README
 dashboards/          original Power BI file (built on version 1's numbers)
 scripts/             one-off conversion of the original CSVs to Parquet
