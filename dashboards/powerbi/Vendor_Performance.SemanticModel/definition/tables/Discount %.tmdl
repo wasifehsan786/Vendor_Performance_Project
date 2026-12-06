@@ -10,10 +10,10 @@ table 'Discount %'
 		dataType: double
 		lineageTag: f1f555a2-3b62-5b39-89b9-f8d3ba87a08e
 		summarizeBy: none
-		sourceColumn: [Value]
+		sourceColumn: [Discount %]
 		formatString: 0.0%
 
 	partition 'Discount %' = calculated
 		mode: import
-		source = GENERATESERIES ( 0, 0.05, 0.005 )
+		source = DATATABLE ( "Discount %", DOUBLE, { { 0.01 }, { 0.02 }, { 0.03 }, { 0.05 } } )
 

@@ -10,10 +10,10 @@ table 'Clearance %'
 		dataType: double
 		lineageTag: a6514815-e8fc-5b38-b5fb-3c8eb3c9f519
 		summarizeBy: none
-		sourceColumn: [Value]
+		sourceColumn: [Clearance %]
 		formatString: 0%
 
 	partition 'Clearance %' = calculated
 		mode: import
-		source = GENERATESERIES ( 0, 1, 0.05 )
+		source = DATATABLE ( "Clearance %", DOUBLE, { { 0.25 }, { 0.5 }, { 0.75 }, { 1 } } )
 

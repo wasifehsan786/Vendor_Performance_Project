@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "DimVendor.vendor_name",
-              "nativeQueryRef": "vendor_name"
+              "nativeQueryRef": "vendor_name",
+              "displayName": "Vendor"
             }
           ]
         },
@@ -63,7 +64,8 @@
                 }
               },
               "queryRef": "_Measures.Gross Margin %",
-              "nativeQueryRef": "Gross Margin %"
+              "nativeQueryRef": "Gross Margin %",
+              "displayName": "Margin"
             }
           ]
         },
@@ -81,7 +83,8 @@
                 }
               },
               "queryRef": "_Measures.Year-end Stock",
-              "nativeQueryRef": "Year-end Stock"
+              "nativeQueryRef": "Year-end Stock",
+              "displayName": "Stock at cost"
             }
           ]
         }
@@ -107,6 +110,15 @@
                 }
               }
             }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
           }
         }
       ],

@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "DimVendor.vendor_name",
-              "nativeQueryRef": "vendor_name"
+              "nativeQueryRef": "vendor_name",
+              "displayName": "Vendor"
             }
           ]
         },
@@ -45,7 +46,8 @@
                 }
               },
               "queryRef": "_Measures.Purchase Share",
-              "nativeQueryRef": "Purchase Share"
+              "nativeQueryRef": "Purchase Share",
+              "displayName": "Share of purchases"
             }
           ]
         }

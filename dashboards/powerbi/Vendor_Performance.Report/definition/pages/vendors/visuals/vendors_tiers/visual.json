@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "DimVendor.Size Tier",
-              "nativeQueryRef": "Size Tier"
+              "nativeQueryRef": "Size Tier",
+              "displayName": "Vendor size"
             }
           ]
         },
@@ -45,7 +46,8 @@
                 }
               },
               "queryRef": "_Measures.Avg Vendor Margin",
-              "nativeQueryRef": "Avg Vendor Margin"
+              "nativeQueryRef": "Avg Vendor Margin",
+              "displayName": "Average vendor margin"
             }
           ]
         }

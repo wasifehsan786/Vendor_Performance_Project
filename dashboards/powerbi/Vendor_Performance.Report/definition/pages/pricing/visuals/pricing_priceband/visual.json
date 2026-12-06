@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "FactVendorProduct.Price Band",
-              "nativeQueryRef": "Price Band"
+              "nativeQueryRef": "Price Band",
+              "displayName": "Shelf price"
             }
           ]
         },
@@ -45,7 +46,8 @@
                 }
               },
               "queryRef": "_Measures.Gross Margin %",
-              "nativeQueryRef": "Gross Margin %"
+              "nativeQueryRef": "Gross Margin %",
+              "displayName": "Margin"
             }
           ]
         }

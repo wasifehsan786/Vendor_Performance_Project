@@ -21,7 +21,7 @@
                   {
                     "value": "Which prices to fix, and what is each action worth?",
                     "textStyle": {
-                      "fontSize": "17pt",
+                      "fontSize": "14pt",
                       "color": "#14202B",
                       "fontWeight": "bold"
                     }

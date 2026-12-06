@@ -3,17 +3,17 @@ table _Measures
 
 	measure Sales = SUM ( FactVendorProduct[sales_dollars] )
 		lineageTag: f1247649-d440-5997-9539-f0146ac70850
-		formatString: $#,0.0,,"M"
+		formatString: \$#,0
 		displayFolder: 1 Base
 
 	measure COGS = SUM ( FactVendorProduct[cogs] )
 		lineageTag: 4c677d1e-1543-5cbb-998c-2ea9e50c42b4
-		formatString: $#,0.0,,"M"
+		formatString: \$#,0
 		displayFolder: 1 Base
 
 	measure 'Gross Profit' = [Sales] - [COGS]
 		lineageTag: 4b2cbb4f-81cc-524d-b372-462ad22c0d1c
-		formatString: $#,0.0,,"M"
+		formatString: \$#,0
 		displayFolder: 1 Base
 
 	measure 'Gross Margin %' = DIVIDE ( [Gross Profit], [Sales] )
@@ -23,7 +23,7 @@ table _Measures
 
 	measure Purchases = SUM ( FactVendorProduct[purchase_dollars] )
 		lineageTag: 15547b7b-a8de-5277-badc-b010ba4858e5
-		formatString: $#,0.0,,"M"
+		formatString: \$#,0
 		displayFolder: 1 Base
 
 	measure Freight = SUM ( FactVendorProduct[freight_allocated] )
@@ -38,12 +38,12 @@ table _Measures
 
 	measure 'Profit after Freight' = [Gross Profit] - [Freight]
 		lineageTag: de0e3aed-b555-5f6d-8a1f-17d0d13ced71
-		formatString: $#,0.0,,"M"
+		formatString: \$#,0
 		displayFolder: 1 Base
 
 	measure 'Units Sold' = SUM ( FactVendorProduct[sales_qty] )
 		lineageTag: 1809ae8b-6490-5f59-83bd-ff28c8b40a22
-		formatString: #,0.0,,"M"
+		formatString: #,0
 		displayFolder: 1 Base
 
 	measure 'Products Sold' = CALCULATE ( COUNTROWS ( FactVendorProduct ), FactVendorProduct[sales_qty] > 0 )
@@ -58,12 +58,12 @@ table _Measures
 
 	measure 'Year-end Stock' = SUM ( FactVendorProduct[end_inventory_cost] )
 		lineageTag: 8a26be42-93a5-5cdc-b52b-7324e9546487
-		formatString: $#,0.0,,"M"
+		formatString: \$#,0
 		displayFolder: 2 Inventory
 
 	measure 'Avg Stock' = SUM ( FactVendorProduct[avg_inventory_cost] )
 		lineageTag: 69834100-c68f-5de0-ba78-adba72c9e1a7
-		formatString: $#,0.0,,"M"
+		formatString: \$#,0
 		displayFolder: 2 Inventory
 
 	measure Turnover = DIVIDE ( [COGS], [Avg Stock] )
@@ -89,7 +89,7 @@ table _Measures
 			FactVendorProduct[end_inventory_cost]
 			)
 		lineageTag: 91c9b14a-4767-5b3c-8324-da40dae453af
-		formatString: $#,0.0,,"M"
+		formatString: \$#,0
 		displayFolder: 2 Inventory
 
 	measure 'Slow Stock %' = DIVIDE ( [Slow Stock], [Year-end Stock] )
@@ -99,7 +99,7 @@ table _Measures
 
 	measure 'Cash Released' = [Slow Stock] * [Clearance % Value]
 		lineageTag: 4f617c20-c829-5d84-b07d-ef75a5cb8993
-		formatString: $#,0.0,,"M"
+		formatString: \$#,0
 		displayFolder: 2 Inventory
 
 	measure 'Below-cost Products' = COUNTROWS ( FILTER ( FactVendorProduct, FactVendorProduct[sales_qty] > 0 && FactVendorProduct[gross_profit] < 0 ) )
@@ -116,7 +116,7 @@ table _Measures
 
 	measure 'Purchases All Vendors' = CALCULATE ( [Purchases], REMOVEFILTERS ( DimVendor ) )
 		lineageTag: 69f4141a-937d-5977-a8cc-2c3616d3f866
-		formatString: $#,0.0,,"M"
+		formatString: \$#,0
 		displayFolder: 4 Vendors
 
 	measure 'Purchase Share' = DIVIDE ( [Purchases], [Purchases All Vendors] )
@@ -135,7 +135,7 @@ table _Measures
 
 	measure 'Top 10 Purchases' = CALCULATE ( [Purchases], TOPN ( 10, ALL ( DimVendor[vendor_name] ), [Purchases] ) )
 		lineageTag: 9570dfe1-db42-534f-b725-9440d0526e46
-		formatString: $#,0.0,,"M"
+		formatString: \$#,0
 		displayFolder: 4 Vendors
 
 	measure 'Top 10 Share' = DIVIDE ( [Top 10 Purchases], [Purchases All Vendors] )
@@ -145,7 +145,7 @@ table _Measures
 
 	measure 'Discount Savings' = [Top 10 Purchases] * [Discount % Value]
 		lineageTag: 68fb3400-11e6-57c8-aefb-3c62e654d0d6
-		formatString: $#,0.0,,"M"
+		formatString: \$#,0
 		displayFolder: 4 Vendors
 
 	measure HHI = SUMX ( ALL ( DimVendor[vendor_name] ), POWER ( DIVIDE ( [Purchases], [Purchases All Vendors] ) * 100, 2 ) )
@@ -180,22 +180,22 @@ table _Measures
 
 	measure 'Monthly Sales' = SUM ( FactMonthlySales[sales_dollars] )
 		lineageTag: 0fc94ae7-0117-5779-9801-657827382e8f
-		formatString: $#,0.0,,"M"
+		formatString: \$#,0
 		displayFolder: 5 Monthly
 
 	measure 'Monthly Units' = SUM ( FactMonthlySales[units] )
 		lineageTag: f9ed7e73-4557-54f3-8b8a-3ea172b6a0a0
-		formatString: #,0.0,,"M"
+		formatString: #,0
 		displayFolder: 5 Monthly
 
 	measure 'Selected Metric' = IF ( SELECTEDVALUE ( Metric[Metric], "Sales" ) = "Units", [Monthly Units], [Monthly Sales] )
 		lineageTag: 82efe21e-6d91-58f5-b97a-357d7e4aa858
-		formatString: #,0.0,,"M"
+		formatString: #,0
 		displayFolder: 5 Monthly
 
 	measure 'Avg Month' = AVERAGEX ( ALL ( DimMonth ), [Selected Metric] )
 		lineageTag: bac91097-9fcb-553c-82e8-d761680b30ae
-		formatString: #,0.0,,"M"
+		formatString: #,0
 		displayFolder: 5 Monthly
 
 	measure 'Month Bar Color' = IF ( [Selected Metric] > [Avg Month], "#1F6F8B", "#A9C9D5" )
@@ -209,7 +209,7 @@ table _Measures
 
 	measure 'Monthly Caption' =
 			FORMAT ( [Months Above Avg], "0" ) & " of 12 months beat the monthly average of "
-			& FORMAT ( [Avg Month], IF ( SELECTEDVALUE ( Metric[Metric], "Sales" ) = "Units", "#,0", "$#,0.0,,M" ) )
+			& IF ( SELECTEDVALUE ( Metric[Metric], "Sales" ) = "Units", FORMAT ( [Avg Month], "#,0" ), FORMAT ( [Avg Month] / 1000000, "$#,0.0" ) & "M" )
 		lineageTag: 1381fcb1-1132-5e1f-9e63-27b08271ac60
 		displayFolder: 5 Monthly
 
@@ -219,11 +219,11 @@ table _Measures
 
 	measure Headline =
 			IF ( ISFILTERED ( DimVendor[vendor_name] ),
-			[Scope Label] & " sold " & FORMAT ( [Sales], "$#,0.0,,M" ) & " at a " & FORMAT ( [Gross Margin %], "0.0%" )
+			[Scope Label] & " sold " & FORMAT ( ( [Sales] ) / 1000000, "$#,0.0" ) & "M" & " at a " & FORMAT ( [Gross Margin %], "0.0%" )
 			& " margin (" & FORMAT ( [Margin vs All Vendors (pts)] * 100, "+0.0;-0.0" ) & " pts vs all vendors); "
 			& FORMAT ( [Slow Stock %], "0%" ) & " of its year-end stock is slow-moving.",
-			"In 2024 the business sold " & FORMAT ( [Sales], "$#,0.0,,M" ) & " at a " & FORMAT ( [Gross Margin %], "0.0%" )
-			& " gross margin, but " & FORMAT ( [Slow Stock], "$#,0.0,,M" ) & " of its " & FORMAT ( [Year-end Stock], "$#,0.0,,M" )
+			"In 2024 the business sold " & FORMAT ( ( [Sales] ) / 1000000, "$#,0.0" ) & "M" & " at a " & FORMAT ( [Gross Margin %], "0.0%" )
+			& " gross margin, but " & FORMAT ( ( [Slow Stock] ) / 1000000, "$#,0.0" ) & "M" & " of its " & FORMAT ( ( [Year-end Stock] ) / 1000000, "$#,0.0" ) & "M"
 			& " year-end stock would take more than " & [Slow Days Value] & " days to sell." )
 		lineageTag: e1b4360c-0c74-50db-ab55-09b06829cc67
 		displayFolder: 6 Text
@@ -352,15 +352,15 @@ table _Measures
 		lineageTag: 992983c0-ce00-5bdb-b3fa-c100254c5ff7
 		displayFolder: 6 Text
 
-	measure 'Title Bands' = FORMAT ( [Slow Stock], "$#,0.0,,M" ) & " (" & FORMAT ( [Slow Stock %], "0%" ) & ") of stock takes over " & [Slow Days Value] & " days to sell"
+	measure 'Title Bands' = FORMAT ( ( [Slow Stock] ) / 1000000, "$#,0.0" ) & "M" & " (" & FORMAT ( [Slow Stock %], "0%" ) & ") of stock takes over " & [Slow Days Value] & " days to sell"
 		lineageTag: 8c24b73e-5823-55be-8308-4876da7f5974
 		displayFolder: 6 Text
 
-	measure 'Title Cash' = "Clearing " & FORMAT ( [Clearance % Value], "0%" ) & " of slow stock releases " & FORMAT ( [Cash Released], "$#,0.0,,M" ) & " of cash"
+	measure 'Title Cash' = "Clearing " & FORMAT ( [Clearance % Value], "0%" ) & " of slow stock releases " & FORMAT ( ( [Cash Released] ) / 1000000, "$#,0.0" ) & "M" & " of cash"
 		lineageTag: 3fbcefd1-221a-5c15-87bf-797db35c09c1
 		displayFolder: 6 Text
 
-	measure 'Title Discount' = FORMAT ( [Discount % Value], "0.0%" ) & " off the top-10 vendors' prices saves " & FORMAT ( [Discount Savings], "$#,0.0,,M" ) & " a year"
+	measure 'Title Discount' = FORMAT ( [Discount % Value], "0.0%" ) & " off the top-10 vendors' prices saves " & FORMAT ( ( [Discount Savings] ) / 1000000, "$#,0.0" ) & "M" & " a year"
 		lineageTag: d3f14033-ed16-57e7-a007-5603447801c5
 		displayFolder: 6 Text
 
@@ -370,11 +370,11 @@ table _Measures
 
 	measure 'Headline Short' =
 			IF ( ISFILTERED ( DimVendor[vendor_name] ),
-			[Scope Label] & ": " & FORMAT ( [Sales], "$#,0.0,,M" ) & " sales at " & FORMAT ( [Gross Margin %], "0.0%" ) & " margin ("
+			[Scope Label] & ": " & FORMAT ( ( [Sales] ) / 1000000, "$#,0.0" ) & "M" & " sales at " & FORMAT ( [Gross Margin %], "0.0%" ) & " margin ("
 			& FORMAT ( [Margin vs All Vendors (pts)] * 100, "+0.0;-0.0" ) & " pts vs all vendors), "
 			& FORMAT ( [Slow Stock %], "0%" ) & " of stock slow-moving",
-			"2024: " & FORMAT ( [Sales], "$#,0.0,,M" ) & " sales at " & FORMAT ( [Gross Margin %], "0.0%" ) & " margin, but "
-			& FORMAT ( [Slow Stock], "$#,0.0,,M" ) & " of " & FORMAT ( [Year-end Stock], "$#,0.0,,M" ) & " stock is slow-moving" )
+			"2024: " & FORMAT ( ( [Sales] ) / 1000000, "$#,0.0" ) & "M" & " sales at " & FORMAT ( [Gross Margin %], "0.0%" ) & " margin, but "
+			& FORMAT ( ( [Slow Stock] ) / 1000000, "$#,0.0" ) & "M" & " of " & FORMAT ( ( [Year-end Stock] ) / 1000000, "$#,0.0" ) & "M" & " stock is slow-moving" )
 		lineageTag: 2872dc31-369b-5934-bdf0-4e085453a889
 		displayFolder: 6 Text
 
@@ -383,9 +383,9 @@ table _Measures
 		displayFolder: 6 Text
 
 	measure 'Title Category' =
-			"Spirits sell " & FORMAT ( CALCULATE ( [Sales], DimCategory[Category] = "Spirits" ), "$#,0.0,,M" ) & " at "
+			"Spirits sell " & FORMAT ( ( CALCULATE ( [Sales], DimCategory[Category] = "Spirits" ) ) / 1000000, "$#,0.0" ) & "M" & " at "
 			& FORMAT ( CALCULATE ( [Gross Margin %], DimCategory[Category] = "Spirits" ), "0.0%" ) & " margin; wine "
-			& FORMAT ( CALCULATE ( [Sales], DimCategory[Category] = "Wine" ), "$#,0.0,,M" ) & " at "
+			& FORMAT ( ( CALCULATE ( [Sales], DimCategory[Category] = "Wine" ) ) / 1000000, "$#,0.0" ) & "M" & " at "
 			& FORMAT ( CALCULATE ( [Gross Margin %], DimCategory[Category] = "Wine" ), "0.0%" )
 		lineageTag: a4ee7e24-6711-5fec-9b7d-a946d510e414
 		displayFolder: 6 Text
@@ -397,7 +397,7 @@ table _Measures
 		lineageTag: aa3e94ea-e216-5075-a187-d2b29e290540
 		displayFolder: 6 Text
 
-	measure 'Sub Gross Profit' = FORMAT ( [Freight], "$#,0.0,,M" ) & " freight (" & FORMAT ( [Freight %], "0.00%" ) & " of purchases)"
+	measure 'Sub Gross Profit' = FORMAT ( ( [Freight] ) / 1000000, "$#,0.0" ) & "M" & " freight (" & FORMAT ( [Freight %], "0.00%" ) & " of purchases)"
 		lineageTag: 490dfa6d-c3b8-5e69-a629-638eabbc86ed
 		displayFolder: 6 Text
 
@@ -424,11 +424,11 @@ table _Measures
 		lineageTag: ef5fb75e-ea90-51cb-9d6b-dab109be7dc5
 		displayFolder: 6 Text
 
-	measure 'Action 2' = "2  Ask the top-10 vendors for volume discounts: " & FORMAT ( [Discount % Value], "0.0%" ) & " is worth " & FORMAT ( [Discount Savings], "$#,0.0,,M" ) & " a year."
+	measure 'Action 2' = "2  Ask the top-10 vendors for volume discounts: " & FORMAT ( [Discount % Value], "0.0%" ) & " is worth " & FORMAT ( ( [Discount Savings] ) / 1000000, "$#,0.0" ) & "M" & " a year."
 		lineageTag: 1d1156b6-81f9-545c-9638-19df9e5419d0
 		displayFolder: 6 Text
 
-	measure 'Action 3' = "3  Clear slow stock: " & FORMAT ( [Clearance % Value], "0%" ) & " of it frees " & FORMAT ( [Cash Released], "$#,0.0,,M" ) & " of cash."
+	measure 'Action 3' = "3  Clear slow stock: " & FORMAT ( [Clearance % Value], "0%" ) & " of it frees " & FORMAT ( ( [Cash Released] ) / 1000000, "$#,0.0" ) & "M" & " of cash."
 		lineageTag: ae814b10-ab75-53b2-882e-e5170c32aad5
 		displayFolder: 6 Text
 
@@ -448,7 +448,7 @@ table _Measures
 		lineageTag: bbcd1a46-3178-552e-ab49-89c6cf782479
 		displayFolder: 6 Text
 
-	measure 'Tooltip Slow' = "Slow-moving stock " & FORMAT ( [Slow Stock %], "0%" ) & " (" & FORMAT ( [Slow Stock], "$#,0.0,,M" ) & ")"
+	measure 'Tooltip Slow' = "Slow-moving stock " & FORMAT ( [Slow Stock %], "0%" ) & " (" & FORMAT ( ( [Slow Stock] ) / 1000000, "$#,0.0" ) & "M" & ")"
 		lineageTag: 95747b98-dddc-5272-bfa5-9b60ec340deb
 		displayFolder: 6 Text
 

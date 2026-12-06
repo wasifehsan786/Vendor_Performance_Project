@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "DimVendor.vendor_name",
-              "nativeQueryRef": "vendor_name"
+              "nativeQueryRef": "vendor_name",
+              "displayName": "Vendor"
             }
           ]
         },
@@ -45,7 +46,8 @@
                 }
               },
               "queryRef": "_Measures.Slow Stock",
-              "nativeQueryRef": "Slow Stock"
+              "nativeQueryRef": "Slow Stock",
+              "displayName": "Slow stock"
             },
             {
               "field": {
@@ -59,7 +61,8 @@
                 }
               },
               "queryRef": "_Measures.Healthy Stock",
-              "nativeQueryRef": "Healthy Stock"
+              "nativeQueryRef": "Healthy Stock",
+              "displayName": "Healthy stock"
             }
           ]
         }

@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "DimVendor.vendor_name",
-              "nativeQueryRef": "vendor_name"
+              "nativeQueryRef": "vendor_name",
+              "displayName": "Vendor"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "_Measures.SVG Sales Bar",
-              "nativeQueryRef": "SVG Sales Bar"
+              "nativeQueryRef": "SVG Sales Bar",
+              "displayName": "Sales"
             },
             {
               "field": {
@@ -55,7 +57,8 @@
                 }
               },
               "queryRef": "_Measures.Sales",
-              "nativeQueryRef": "Sales"
+              "nativeQueryRef": "Sales",
+              "displayName": "Sales ($)"
             },
             {
               "field": {
@@ -69,7 +72,8 @@
                 }
               },
               "queryRef": "_Measures.Gross Margin %",
-              "nativeQueryRef": "Gross Margin %"
+              "nativeQueryRef": "Gross Margin %",
+              "displayName": "Margin"
             },
             {
               "field": {
@@ -97,7 +101,8 @@
                 }
               },
               "queryRef": "_Measures.SVG Slow Stock Split",
-              "nativeQueryRef": "SVG Slow Stock Split"
+              "nativeQueryRef": "SVG Slow Stock Split",
+              "displayName": "Slow (red) vs healthy stock"
             },
             {
               "field": {
@@ -111,7 +116,8 @@
                 }
               },
               "queryRef": "_Measures.Slow Stock %",
-              "nativeQueryRef": "Slow Stock %"
+              "nativeQueryRef": "Slow Stock %",
+              "displayName": "Slow %"
             },
             {
               "field": {
@@ -125,7 +131,8 @@
                 }
               },
               "queryRef": "_Measures.SVG Status Dot",
-              "nativeQueryRef": "SVG Status Dot"
+              "nativeQueryRef": "SVG Status Dot",
+              "displayName": "Turnover status"
             }
           ]
         }
@@ -300,45 +307,98 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "f_rank_sales",
+        "name": "f_top20_sales",
         "field": {
-          "Measure": {
+          "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "_Measures"
+                "Entity": "DimVendor"
               }
             },
-            "Property": "Vendor Rank (Sales)"
+            "Property": "vendor_name"
           }
         },
-        "type": "Advanced",
+        "type": "TopN",
         "filter": {
           "Version": 2,
           "From": [
             {
-              "Name": "m",
-              "Entity": "_Measures",
+              "Name": "subquery",
+              "Expression": {
+                "Subquery": {
+                  "Query": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "v",
+                        "Entity": "DimVendor",
+                        "Type": 0
+                      },
+                      {
+                        "Name": "m",
+                        "Entity": "_Measures",
+                        "Type": 0
+                      }
+                    ],
+                    "Select": [
+                      {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "v"
+                            }
+                          },
+                          "Property": "vendor_name"
+                        },
+                        "Name": "field"
+                      }
+                    ],
+                    "OrderBy": [
+                      {
+                        "Direction": 2,
+                        "Expression": {
+                          "Measure": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "m"
+                              }
+                            },
+                            "Property": "Sales"
+                          }
+                        }
+                      }
+                    ],
+                    "Top": 20
+                  }
+                }
+              },
+              "Type": 2
+            },
+            {
+              "Name": "v",
+              "Entity": "DimVendor",
               "Type": 0
             }
           ],
           "Where": [
             {
               "Condition": {
-                "Comparison": {
-                  "ComparisonKind": 4,
-                  "Left": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Source": "m"
-                        }
-                      },
-                      "Property": "Vendor Rank (Sales)"
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "v"
+                          }
+                        },
+                        "Property": "vendor_name"
+                      }
                     }
-                  },
-                  "Right": {
-                    "Literal": {
-                      "Value": "20L"
+                  ],
+                  "Table": {
+                    "SourceRef": {
+                      "Source": "subquery"
                     }
                   }
                 }

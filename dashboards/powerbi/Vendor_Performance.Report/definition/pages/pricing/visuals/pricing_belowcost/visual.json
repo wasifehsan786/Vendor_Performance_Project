@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "DimVendor.vendor_name",
-              "nativeQueryRef": "vendor_name"
+              "nativeQueryRef": "vendor_name",
+              "displayName": "Vendor"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "FactVendorProduct.description",
-              "nativeQueryRef": "description"
+              "nativeQueryRef": "description",
+              "displayName": "Product"
             },
             {
               "field": {
@@ -55,7 +57,8 @@
                 }
               },
               "queryRef": "_Measures.Avg Shelf Price",
-              "nativeQueryRef": "Avg Shelf Price"
+              "nativeQueryRef": "Avg Shelf Price",
+              "displayName": "Shelf price"
             },
             {
               "field": {
@@ -69,7 +72,8 @@
                 }
               },
               "queryRef": "_Measures.Avg Unit Cost",
-              "nativeQueryRef": "Avg Unit Cost"
+              "nativeQueryRef": "Avg Unit Cost",
+              "displayName": "Unit cost"
             },
             {
               "field": {
@@ -83,7 +87,8 @@
                 }
               },
               "queryRef": "_Measures.Units Sold",
-              "nativeQueryRef": "Units Sold"
+              "nativeQueryRef": "Units Sold",
+              "displayName": "Units"
             },
             {
               "field": {
@@ -97,7 +102,8 @@
                 }
               },
               "queryRef": "_Measures.Below-cost Loss",
-              "nativeQueryRef": "Below-cost Loss"
+              "nativeQueryRef": "Below-cost Loss",
+              "displayName": "Loss"
             }
           ]
         }

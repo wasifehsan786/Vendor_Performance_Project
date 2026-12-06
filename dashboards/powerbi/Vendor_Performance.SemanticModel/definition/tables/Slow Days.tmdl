@@ -10,10 +10,10 @@ table 'Slow Days'
 		dataType: double
 		lineageTag: 33958398-c25f-5334-93c4-581d7e978df1
 		summarizeBy: none
-		sourceColumn: [Value]
+		sourceColumn: [Slow Days]
 		formatString: 0
 
 	partition 'Slow Days' = calculated
 		mode: import
-		source = GENERATESERIES ( 60, 365, 15 )
+		source = DATATABLE ( "Slow Days", DOUBLE, { { 90 }, { 120 }, { 180 }, { 270 }, { 365 } } )
 
