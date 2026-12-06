@@ -10,12 +10,15 @@ c = A.concentration(vs)
 st.title("Overview")
 st.caption("The business in 2024: what it sold, what it earned and how much stock it holds.")
 
+m_sales = monthly.sort_values("month")["sales_dollars"]
+h2_vs_h1 = m_sales.iloc[6:].sum() / m_sales.iloc[:6].sum() - 1
 kpis([
-    ("Sales", money(h["sales"]), "Revenue from 12.8 million sales lines"),
+    ("Sales", money(h["sales"]), "Revenue from 12.8 million sales lines. Sparkline: sales by month. H2 vs H1 compares July-December with January-June.",
+     f"{h2_vs_h1:+.1%} H2 vs H1", m_sales, "normal"),
     ("Gross profit", money(h["gross_profit"]), "Sales minus the cost of the units sold"),
-    ("Gross margin", f"{h['gross_margin']:.1%}", None),
-    ("Year-end stock (at cost)", money(h["end_inventory_cost"]),
-     f"Up {money(h['end_inventory_cost'] - h['begin_inventory_cost'])} from 1 January"),
+    ("Gross margin", f"{h['gross_margin']:.1%}", "Gross profit as a share of sales"),
+    ("Year-end stock (at cost)", money(h["end_inventory_cost"]), "More stock than a year earlier means more cash tied up.",
+     f"{money(h['end_inventory_cost'] - h['begin_inventory_cost'])} vs 1 January", None, "inverse"),
     ("Inventory turnover", f"{h['inventory_turnover']:.1f}×",
      f"Stock sells through {h['inventory_turnover']:.1f} times a year, about {h['days_of_inventory']:.0f} days on the shelf"),
 ])

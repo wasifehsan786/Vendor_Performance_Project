@@ -16,12 +16,16 @@ rank = ranked["vendor_name"].tolist().index(name) + 1
 median_margin = ranked.loc[ranked["sales_dollars"] >= config.MIN_VENDOR_SALES, "gross_margin"].median()
 median_turn = ranked.loc[ranked["sales_dollars"] >= config.MIN_VENDOR_SALES, "inventory_turnover"].median()
 
+spark = mvs[mvs["vendor_number"] == v["vendor_number"]].set_index("month").reindex(range(1, 13), fill_value=0)["sales_dollars"]
+turn = v["inventory_turnover"]
 kpis([
-    ("Sales", money(v["sales_dollars"]), f"Rank {rank} of {len(ranked)}; {v['sales_share']:.1%} of all sales"),
-    ("Gross margin", f"{v['gross_margin']:.1%}", f"Typical vendor: {median_margin:.1%}"),
+    ("Sales", money(v["sales_dollars"]), f"Rank {rank} of {len(ranked)}; {v['sales_share']:.1%} of all sales. Sparkline: sales by month.",
+     f"{v['sales_share']:.1%} of all sales", spark, "off"),
+    ("Gross margin", f"{v['gross_margin']:.1%}", f"Typical vendor: {median_margin:.1%}",
+     f"{(v['gross_margin'] - median_margin) * 100:+.1f} pts vs typical vendor"),
     ("Gross profit", money(v["gross_profit"]), None),
-    ("Inventory turnover", f"{v['inventory_turnover']:.1f}×" if v["inventory_turnover"] == v["inventory_turnover"] else "n/a",
-     f"Typical vendor: {median_turn:.1f}×"),
+    ("Inventory turnover", f"{turn:.1f}×" if turn == turn else "n/a", f"Typical vendor: {median_turn:.1f}×",
+     f"{turn - median_turn:+.1f}× vs typical vendor" if turn == turn else None),
     ("Year-end stock (at cost)", money(v["end_inventory_cost"]), None),
 ])
 

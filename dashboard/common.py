@@ -56,10 +56,21 @@ def style(fig: go.Figure, title: str = "", subtitle: str = "", height: int = 420
     return fig
 
 
-def kpis(items: list[tuple[str, str, str | None]]) -> None:
-    """A row of metric tiles: (label, value, help text)."""
-    for col, (label, value, help_) in zip(st.columns(len(items)), items):
-        col.metric(label, value, help=help_)
+def kpis(items: list[tuple]) -> None:
+    """A row of metric tiles: (label, value, help text[, delta[, sparkline values[, delta colour]]]).
+
+    The delta compares the value with a benchmark (typical vendor, 1 January, first half of the year);
+    the sparkline shows the monthly trend where there is one.
+    """
+    for col, item in zip(st.columns(len(items)), items):
+        label, value, help_, *extra = item
+        delta, spark, colour = (extra + [None, None, None])[:3]
+        kwargs = {}
+        if delta:
+            kwargs.update(delta=delta, delta_color=colour or "normal")
+        if spark is not None:
+            kwargs.update(chart_data=list(spark), chart_type="line")
+        col.metric(label, value, help=help_, **kwargs)
 
 
 def footer() -> None:

@@ -17,7 +17,8 @@ never = s.loc[s["sales_qty"] == 0, "end_inventory_cost"].sum()
 
 kpis([
     ("Year-end stock (at cost)", money(h["end_inventory_cost"]), None),
-    ("Slow-moving stock", money(slow_total), f"{slow_total / h['end_inventory_cost']:.0%} of year-end stock"),
+    ("Slow-moving stock", money(slow_total), "Stock that would take longer than the chosen number of days to sell",
+     f"{slow_total / h['end_inventory_cost']:.0%} of year-end stock", None, "off"),
     ("Cash released by clearing half", money(slow_total / 2), None),
     ("Stock that never sold", money(never), "Products with stock on 31 Dec and no sales all year"),
 ])
