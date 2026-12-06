@@ -3,10 +3,10 @@
   "name": "pricing_title",
   "position": {
     "x": 16,
-    "y": 30,
+    "y": 10,
     "z": 2,
-    "height": 52,
-    "width": 636,
+    "height": 74,
+    "width": 640,
     "tabOrder": 19000
   },
   "visual": {
@@ -19,9 +19,22 @@
               {
                 "textRuns": [
                   {
+                    "value": "WHAT DO WE DO",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#5A6878",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "Left"
+              },
+              {
+                "textRuns": [
+                  {
                     "value": "Which prices to fix, and what is each action worth?",
                     "textStyle": {
-                      "fontSize": "14pt",
+                      "fontSize": "15pt",
                       "color": "#14202B",
                       "fontWeight": "bold"
                     }

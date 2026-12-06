@@ -3,9 +3,9 @@
   "name": "overview_concentration",
   "position": {
     "x": 16,
-    "y": 516,
+    "y": 456,
     "z": 24,
-    "height": 188,
+    "height": 248,
     "width": 608,
     "tabOrder": 2000
   },
@@ -84,6 +84,39 @@
             }
           }
         }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true,
@@ -123,6 +156,13 @@
                   "Value": "'left'"
                 }
               }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }
@@ -140,7 +180,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top 12 vendors by share of purchases; select a bar to focus'"
+                  "Value": "'Top 8 vendors by share of purchases; select a bar to focus'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -230,7 +277,7 @@
                   },
                   "Right": {
                     "Literal": {
-                      "Value": "12L"
+                      "Value": "8L"
                     }
                   }
                 }

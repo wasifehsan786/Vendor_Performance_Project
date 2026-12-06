@@ -5,8 +5,8 @@
     "x": 16,
     "y": 92,
     "z": 4,
-    "height": 40,
-    "width": 230,
+    "height": 44,
+    "width": 200,
     "tabOrder": 22000
   },
   "visual": {
@@ -85,6 +85,19 @@
             }
           }
         }
+      ],
+      "items": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true,
@@ -96,6 +109,40 @@
               "expr": {
                 "Literal": {
                   "Value": "'Category filter: spirits or wine'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
                 }
               }
             }

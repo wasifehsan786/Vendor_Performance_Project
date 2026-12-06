@@ -3,9 +3,9 @@
   "name": "inventory_cash",
   "position": {
     "x": 32,
-    "y": 546,
+    "y": 556,
     "z": 15,
-    "height": 148,
+    "height": 136,
     "width": 250,
     "tabOrder": 4000
   },
@@ -113,6 +113,13 @@
                       "Value": "'#5A6878'"
                     }
                   }
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

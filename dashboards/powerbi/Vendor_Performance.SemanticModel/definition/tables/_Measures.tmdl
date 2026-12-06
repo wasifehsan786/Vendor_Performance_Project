@@ -273,6 +273,7 @@ table _Measures
 		displayFolder: 8 Report helpers
 
 	measure 'Days of Stock' = IF ( [Units Sold] > 0, DIVIDE ( [Year-end Units], [Units Sold] / 366 ) )
+		formatString: #,0
 		lineageTag: a36cafc5-8970-5a2a-8e3d-94c6cab1c09a
 		displayFolder: 8 Report helpers
 
@@ -404,7 +405,7 @@ table _Measures
 	measure 'Sub Margin' =
 			IF ( ISFILTERED ( DimVendor[vendor_name] ),
 			IF ( [Margin vs All Vendors (pts)] >= 0, "▲ ", "▼ " ) & FORMAT ( [Margin vs All Vendors (pts)] * 100, "+0.0;-0.0" ) & " pts vs all vendors",
-			"Largest vendors " & FORMAT ( [Largest Vendor Margin], "0.0%" ) & " · smallest " & FORMAT ( [Smallest Vendor Margin], "0.0%" ) )
+			"Largest " & FORMAT ( [Largest Vendor Margin], "0.0%" ) & " · smallest " & FORMAT ( [Smallest Vendor Margin], "0.0%" ) )
 		lineageTag: 887ec210-73de-55a7-841b-c63b47555115
 		displayFolder: 6 Text
 

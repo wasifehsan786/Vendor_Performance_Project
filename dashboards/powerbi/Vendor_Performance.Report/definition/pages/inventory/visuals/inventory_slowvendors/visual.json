@@ -171,6 +171,13 @@
                   "Value": "'left'"
                 }
               }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }
@@ -189,6 +196,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'Slow (red) and healthy (grey) stock at cost'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

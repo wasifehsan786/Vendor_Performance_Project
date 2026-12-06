@@ -3,9 +3,9 @@
   "name": "inventory_sl_clear",
   "position": {
     "x": 300,
-    "y": 486,
+    "y": 484,
     "z": 14,
-    "height": 44,
+    "height": 62,
     "width": 260,
     "tabOrder": 3000
   },
@@ -171,6 +171,40 @@
               "expr": {
                 "Literal": {
                   "Value": "'Choose what share of slow stock to clear'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
                 }
               }
             }

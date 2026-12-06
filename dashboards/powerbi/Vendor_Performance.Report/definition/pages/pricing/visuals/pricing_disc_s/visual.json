@@ -3,9 +3,9 @@
   "name": "pricing_disc_s",
   "position": {
     "x": 32,
-    "y": 500,
+    "y": 498,
     "z": 13,
-    "height": 44,
+    "height": 62,
     "width": 348,
     "tabOrder": 9000
   },
@@ -171,6 +171,40 @@
               "expr": {
                 "Literal": {
                   "Value": "'Choose the discount to negotiate with the top ten vendors'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
                 }
               }
             }

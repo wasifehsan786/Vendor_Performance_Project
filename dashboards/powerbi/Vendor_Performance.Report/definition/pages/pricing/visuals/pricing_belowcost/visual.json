@@ -191,6 +191,13 @@
                   "Value": "'left'"
                 }
               }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }
@@ -209,6 +216,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'Products with a shelf price below unit cost, largest loss first'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

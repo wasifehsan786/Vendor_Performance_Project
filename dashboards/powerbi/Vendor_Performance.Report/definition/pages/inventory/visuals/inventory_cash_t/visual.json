@@ -3,9 +3,9 @@
   "name": "inventory_cash_t",
   "position": {
     "x": 300,
-    "y": 546,
+    "y": 556,
     "z": 16,
-    "height": 148,
+    "height": 136,
     "width": 260,
     "tabOrder": 2000
   },
@@ -54,6 +54,13 @@
                   }
                 }
               }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
             }
           }
         }
@@ -65,6 +72,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "wordWrap": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

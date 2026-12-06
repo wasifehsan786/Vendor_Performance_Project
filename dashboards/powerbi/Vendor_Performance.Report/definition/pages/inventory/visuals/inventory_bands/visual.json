@@ -136,6 +136,13 @@
                   "Value": "'left'"
                 }
               }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }
@@ -154,6 +161,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'Year-end stock at cost by days needed to sell it; red = over 180 days or no sales'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

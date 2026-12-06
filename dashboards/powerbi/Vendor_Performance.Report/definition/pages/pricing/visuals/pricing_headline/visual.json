@@ -3,9 +3,9 @@
   "name": "pricing_headline",
   "position": {
     "x": 668,
-    "y": 16,
+    "y": 14,
     "z": 3,
-    "height": 68,
+    "height": 70,
     "width": 596,
     "tabOrder": 20000
   },
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "11D"
                 }
               }
             },
@@ -52,6 +52,13 @@
                       "Value": "'#14202B'"
                     }
                   }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
                 }
               }
             }
