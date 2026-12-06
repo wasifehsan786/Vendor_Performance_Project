@@ -10,6 +10,7 @@ An end-to-end analytics project on one year of real-scale retail data (15.6 mill
 [![Open the dashboard](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://wasif-vendor-performance.streamlit.app)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![SQL](https://img.shields.io/badge/SQL-DuckDB-yellow)
+![License](https://img.shields.io/badge/license-MIT-green)
 
 ![Dashboard overview](images/dashboard_overview.png)
 
@@ -140,4 +141,4 @@ SQL (DuckDB) · Python (pandas, SciPy, Matplotlib) · Streamlit and Plotly · py
 
 ## Author
 
-**Wasif Ehsan** · Business Analytics · [GitHub @wasifehsan786](https://github.com/wasifehsan786)
+**Wasif Ehsan** · Data and Business Analyst (MS Business Analytics) · [GitHub @wasifehsan786](https://github.com/wasifehsan786) · [LinkedIn](https://www.linkedin.com/in/wasif-ehsan/) · [wasifehsan2864@gmail.com](mailto:wasifehsan2864@gmail.com)
