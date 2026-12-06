@@ -12,7 +12,9 @@ An end-to-end analytics project on one year of real-scale retail data (15.6 mill
 ![SQL](https://img.shields.io/badge/SQL-DuckDB-yellow)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-![Dashboard overview](images/dashboard_overview.png)
+![Dashboard walkthrough](images/streamlit_demo.gif)
+
+*A 15-second tour of the live dashboard: overview, vendor explorer, products and pricing, inventory and cash.*
 
 ---
 
@@ -50,7 +52,7 @@ A retailer buys from about 130 vendors, sells over 11,000 products in 80 stores,
 | 4 | **Manage the top vendors as strategic partners** with backup suppliers for their best-selling brands. | Reduces supply risk on 65% of purchases. |
 | 5 | **Order slow vendors' lines in smaller, more frequent batches.** | The slowest vendors hold 6–17 months of stock against a typical 2½ months. |
 
-Full analysis with charts: [notebook 03](notebooks/03_vendor_performance_analysis.ipynb). Stakeholders, user stories and KPI definitions: [requirements](docs/requirements.md). Every table and column: [data dictionary and ERD](docs/data_dictionary.md).
+Full analysis with charts: [notebook 03](notebooks/03_vendor_performance_analysis.ipynb). One-page summary for non-technical readers: [case study (PDF)](docs/case_study.pdf). Stakeholders, user stories and KPI definitions: [requirements](docs/requirements.md). Every table and column: [data dictionary and ERD](docs/data_dictionary.md).
 
 | Cash tied up in slow stock | Bulk buying: no discount, only product mix |
 |---|---|
@@ -132,13 +134,17 @@ dashboard/           Streamlit app (4 pages)
 tests/               unit tests on a hand-checked toy dataset, and dashboard tests
 docs/                requirements (stakeholders, user stories, KPIs, process map) and data dictionary with ERD
 images/              charts used in this README
-dashboards/          original Power BI file (built on version 1's numbers)
+dashboards/          archived Power BI file from version 1 (see note below)
 scripts/             one-off conversion of the original CSVs to Parquet
 ```
 
+## Note on the Power BI file
+
+`dashboards/Vendor_Performance_Dashboard.pbix` is the dashboard from **version 1** of this project. It uses a light theme and version 1's numbers, which this rebuild corrected (profit, freight and the bulk-purchasing result). It is kept as a record of the first version. **Do not quote figures from it**: the Streamlit dashboard and the tables above are the current results.
+
 ## Tools
 
-SQL (DuckDB) · Python (pandas, SciPy, Matplotlib) · Streamlit and Plotly · pytest and GitHub Actions · Jupyter · Power BI
+SQL (DuckDB) · Python (pandas, SciPy, Matplotlib) · Streamlit and Plotly · pytest and GitHub Actions · Jupyter · Power BI (archived v1)
 
 ## Author
 

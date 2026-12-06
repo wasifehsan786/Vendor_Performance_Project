@@ -1,6 +1,6 @@
 import plotly.graph_objects as go
 import streamlit as st
-from common import A, BLUE, MONTHS, ORANGE, TEXT, footer, kpis, load, money, style
+from common import A, BLUE, MONTHS, ORANGE, TEXT, TEXT_2, footer, kpis, load, money, style
 
 d = load()
 vbs, vs, monthly = d["vendor_brand_summary"], d["vendor_summary"], d["monthly_sales"]
@@ -39,6 +39,22 @@ with right:
         hovertemplate="%{y}<br>Sales $%{x:,.0f}<extra></extra>"))
     fig.update_xaxes(tickprefix="$", tickformat="~s", range=[0, top["sales_dollars"].max() * 1.5])
     st.plotly_chart(style(fig, "Top 10 vendors by sales", "Label: sales · gross margin"), use_container_width=True)
+
+# Supplier dependence: how fast the cumulative share of purchases builds up across vendors
+by_purchases = vs[vs["purchase_dollars"] > 0].sort_values("purchase_dollars", ascending=False).reset_index(drop=True)
+cum = (by_purchases["purchase_dollars"].cumsum() / by_purchases["purchase_dollars"].sum()).iloc[:30]
+fig = go.Figure(go.Scatter(
+    x=list(range(1, len(cum) + 1)), y=cum, mode="lines+markers", line={"color": ORANGE, "width": 2},
+    marker={"size": 6, "line": {"color": "#191919", "width": 2}},
+    customdata=by_purchases["vendor_name"].iloc[:30],
+    hovertemplate="Top %{x} vendors: %{y:.0%} of purchases<br>Vendor %{x}: %{customdata}<extra></extra>"))
+fig.add_hline(y=0.8, line={"color": "#6b6b6b", "dash": "dot"}, annotation_text="80% of purchases",
+              annotation_font={"color": TEXT_2}, annotation_position="bottom right")
+fig.update_xaxes(title="Number of vendors, largest first")
+fig.update_yaxes(tickformat=".0%", range=[0, 1])
+st.plotly_chart(style(fig, f"The top 10 vendors supply {c['top_n_purchase_share']:.0%} of purchases",
+                      f"Cumulative share of purchases (supplier dependence). HHI {c['hhi']:.0f}: moderate concentration.", height=360),
+                use_container_width=True)
 
 st.subheader("Key findings")
 cols = st.columns(3)
