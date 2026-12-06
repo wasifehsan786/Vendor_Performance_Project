@@ -1,0 +1,13 @@
+table Metric
+	lineageTag: c577e115-2eec-55a6-b029-1dd0aad44395
+
+	column Metric
+		dataType: string
+		lineageTag: e7fe161c-3495-5141-a1c7-72bf71aa9262
+		summarizeBy: none
+		sourceColumn: [Metric]
+
+	partition Metric = calculated
+		mode: import
+		source = DATATABLE ( "Metric", STRING, { { "Sales" }, { "Units" } } )
+

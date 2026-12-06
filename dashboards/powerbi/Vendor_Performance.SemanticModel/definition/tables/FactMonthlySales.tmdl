@@ -1,0 +1,41 @@
+table FactMonthlySales
+	lineageTag: 944db225-78a0-5de4-841b-bd7b4550ea9b
+
+	column month
+		dataType: int64
+		isHidden
+		lineageTag: 5ed462aa-e637-5d7a-b8f5-b092da432492
+		summarizeBy: none
+		sourceColumn: month
+
+	column vendor_number
+		dataType: int64
+		isHidden
+		lineageTag: 1539ca2d-e252-5197-bcd0-67831f67b4aa
+		summarizeBy: none
+		sourceColumn: vendor_number
+
+	column sales_dollars
+		dataType: double
+		isHidden
+		lineageTag: a2790ca4-8474-56eb-81c8-4c5692598cfe
+		summarizeBy: none
+		sourceColumn: sales_dollars
+
+	column units
+		dataType: double
+		isHidden
+		lineageTag: 45dfa420-d027-55fe-bd37-1bb19e127634
+		summarizeBy: none
+		sourceColumn: units
+
+	partition FactMonthlySales = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(ProjectPath & "data\processed\monthly_vendor_sales.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"month", Int64.Type}, {"vendor_number", Int64.Type}, {"sales_dollars", type number}, {"units", type number}})
+				in
+					Typed
+

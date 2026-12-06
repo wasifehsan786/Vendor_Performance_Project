@@ -1,0 +1,18 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	discourageImplicitMeasures
+
+annotation PBI_QueryOrder = ["ProjectPath","FactVendorProduct","DimVendor","FactMonthlySales"]
+
+ref table _Measures
+ref table FactVendorProduct
+ref table FactMonthlySales
+ref table DimVendor
+ref table DimCategory
+ref table DimMonth
+ref table 'Slow Days'
+ref table 'Clearance %'
+ref table 'Discount %'
+ref table Metric

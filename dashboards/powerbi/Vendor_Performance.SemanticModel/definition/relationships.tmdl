@@ -1,0 +1,16 @@
+relationship 0eda7a2e-8f9b-5ca1-9706-6af4e604e4f5
+	fromColumn: FactVendorProduct.vendor_number
+	toColumn: DimVendor.vendor_number
+
+relationship 24134af5-78eb-52c4-ab14-de22cb1dbf37
+	fromColumn: FactMonthlySales.vendor_number
+	toColumn: DimVendor.vendor_number
+
+relationship 5c0e02df-1e56-57ae-998b-53e456e1f15d
+	fromColumn: FactVendorProduct.classification
+	toColumn: DimCategory.classification
+
+relationship c12866ad-7f45-52b8-8925-b8692d2c72c6
+	fromColumn: FactMonthlySales.month
+	toColumn: DimMonth.Month
+

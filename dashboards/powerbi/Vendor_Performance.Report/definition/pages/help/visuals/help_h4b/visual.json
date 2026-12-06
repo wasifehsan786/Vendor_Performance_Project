@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "help_h4b",
+  "position": {
+    "x": 224,
+    "y": 476,
+    "z": 12,
+    "height": 90,
+    "width": 1030,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Blue is the main measure, burgundy is wine. Red is used only for problems: slow stock, turnover under 4x and losses. Green marks improvements. Colour is never the only signal: arrows and labels repeat it.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#14202B"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "Left"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Colour: Blue is the main measure, burgundy is wine. Red is used only for problems: slow stock, turnover under 4x and losses. Green marks improvements. Colour is never the only signal: arrows and labels repeat it.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

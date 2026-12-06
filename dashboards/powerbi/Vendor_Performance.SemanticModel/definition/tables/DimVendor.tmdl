@@ -1,0 +1,46 @@
+table DimVendor
+	lineageTag: 5a87d82e-cea9-59ba-93ab-12e55be63904
+
+	column vendor_number
+		dataType: int64
+		isHidden
+		lineageTag: 1539ca2d-e252-5197-bcd0-67831f67b4aa
+		summarizeBy: none
+		sourceColumn: vendor_number
+
+	column vendor_name
+		dataType: string
+		lineageTag: 2a9344c6-c2dd-5ff6-991c-94c64b537a78
+		summarizeBy: none
+		sourceColumn: vendor_name
+
+	column 'Size Tier' =
+			VAR _s = CALCULATE ( SUM ( FactVendorProduct[sales_dollars] ) )
+			VAR _t = FILTER ( ADDCOLUMNS ( ALL ( DimVendor ), "@s", CALCULATE ( SUM ( FactVendorProduct[sales_dollars] ) ) ), [@s] >= 10000 )
+			VAR _q1 = PERCENTILEX.INC ( _t, [@s], 0.25 )
+			VAR _q3 = PERCENTILEX.INC ( _t, [@s], 0.75 )
+			RETURN SWITCH ( TRUE (), _s < 10000, "Under $10K", _s >= _q3, "Largest 25%", _s <= _q1, "Smallest 25%", "Middle 50%" )
+		dataType: string
+		lineageTag: dc155043-f7ce-5f4c-8a0d-6795c0b38204
+		summarizeBy: none
+		sortByColumn: 'Size Tier Order'
+
+	column 'Size Tier Order' =
+			SWITCH ( DimVendor[Size Tier], "Largest 25%", 1, "Middle 50%", 2, "Smallest 25%", 3, 4 )
+		dataType: int64
+		isHidden
+		lineageTag: 3d182461-939f-5668-be55-9e2dd0c659ed
+		summarizeBy: none
+
+	partition DimVendor = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(ProjectPath & "data\processed\vendor_summary.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Kept = Table.SelectColumns(Headers, {"vendor_number", "vendor_name"}),
+					Typed = Table.TransformColumnTypes(Kept, {{"vendor_number", Int64.Type}, {"vendor_name", type text}}),
+					Named = Table.TransformColumns(Typed, {{"vendor_name", each Text.Proper(Text.Trim(_)), type text}})
+				in
+					Named
+

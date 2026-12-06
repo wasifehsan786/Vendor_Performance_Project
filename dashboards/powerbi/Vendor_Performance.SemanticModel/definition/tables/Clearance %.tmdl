@@ -1,0 +1,19 @@
+table 'Clearance %'
+	lineageTag: 633fb872-28cf-5362-b41e-6ad0c7232eb3
+
+	measure 'Clearance % Value' = SELECTEDVALUE ( 'Clearance %'[Clearance %], 0.5 )
+		lineageTag: d3971c81-a69e-5072-85bd-cfb9ed4919c2
+		formatString: 0%
+		displayFolder: 0 What-if
+
+	column 'Clearance %'
+		dataType: double
+		lineageTag: a6514815-e8fc-5b38-b5fb-3c8eb3c9f519
+		summarizeBy: none
+		sourceColumn: [Value]
+		formatString: 0%
+
+	partition 'Clearance %' = calculated
+		mode: import
+		source = GENERATESERIES ( 0, 1, 0.05 )
+

@@ -1,0 +1,19 @@
+table 'Slow Days'
+	lineageTag: 5bb707b1-5c95-53a8-971a-aec1b5e7db5c
+
+	measure 'Slow Days Value' = SELECTEDVALUE ( 'Slow Days'[Slow Days], 180 )
+		lineageTag: bb049c48-fa8c-529c-a034-aafb39c13920
+		formatString: 0
+		displayFolder: 0 What-if
+
+	column 'Slow Days'
+		dataType: double
+		lineageTag: 33958398-c25f-5334-93c4-581d7e978df1
+		summarizeBy: none
+		sourceColumn: [Value]
+		formatString: 0
+
+	partition 'Slow Days' = calculated
+		mode: import
+		source = GENERATESERIES ( 60, 365, 15 )
+

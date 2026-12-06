@@ -1,0 +1,256 @@
+// =====================================================================
+//  Vendor Performance — DAX measure library (Power BI)
+//  Built on the CSVs your pipeline already writes to data/processed/:
+//    FactVendorProduct  = vendor_brand_summary.csv   (vendor × product, 2024)
+//    FactMonthlySales   = monthly_vendor_sales.csv    (vendor × month)
+//    DimVendor          = vendor_summary.csv  (keep vendor_number, vendor_name)
+//    DimCategory        = 2 rows: classification 1 = Spirits, 2 = Wine
+//    DimMonth           = 12 rows: Month 1–12, MonthName, sort by Month
+//  Relationships (single direction, many-to-one):
+//    FactVendorProduct[vendor_number] -> DimVendor[vendor_number]
+//    FactMonthlySales[vendor_number]  -> DimVendor[vendor_number]
+//    FactVendorProduct[classification]-> DimCategory[classification]
+//    FactMonthlySales[month]          -> DimMonth[Month]
+//  Put every measure in an empty table called _Measures, in the folders below.
+// =====================================================================
+
+
+// ---------------------------------------------------------------------
+//  0. WHAT-IF PARAMETERS  (Modeling > New parameter > Numeric range)
+//     Each creates a one-column table and a [... Value] measure.
+// ---------------------------------------------------------------------
+//  Slow Days      : 60 to 365, step 15, default 180   -> [Slow Days Value]
+//  Clearance %    : 0 to 1,   step 0.05, default 0.5  -> [Clearance % Value]
+//  Discount %     : 0 to 0.05, step 0.005, default 0.02 -> [Discount % Value]
+//  Metric (disconnected): DATATABLE("Metric", STRING, {{"Sales"},{"Units"}})
+
+
+// ---------------------------------------------------------------------
+//  1. BASE                                               (folder: 1 Base)
+// ---------------------------------------------------------------------
+Sales          = SUM ( FactVendorProduct[sales_dollars] )
+COGS           = SUM ( FactVendorProduct[cogs] )
+Gross Profit   = [Sales] - [COGS]
+Gross Margin % = DIVIDE ( [Gross Profit], [Sales] )
+Purchases      = SUM ( FactVendorProduct[purchase_dollars] )
+Freight        = SUM ( FactVendorProduct[freight_allocated] )
+Freight %      = DIVIDE ( [Freight], [Purchases] )
+Profit after Freight = [Gross Profit] - [Freight]
+Units Sold     = SUM ( FactVendorProduct[sales_qty] )
+Products Sold  = CALCULATE ( COUNTROWS ( FactVendorProduct ), FactVendorProduct[sales_qty] > 0 )
+Vendors        = DISTINCTCOUNT ( FactVendorProduct[vendor_number] )
+
+
+// ---------------------------------------------------------------------
+//  2. INVENTORY & CASH                                (folder: 2 Inventory)
+// ---------------------------------------------------------------------
+Year-end Stock = SUM ( FactVendorProduct[end_inventory_cost] )
+Avg Stock      = SUM ( FactVendorProduct[avg_inventory_cost] )
+Turnover       = DIVIDE ( [COGS], [Avg Stock] )
+Days of Inventory = DIVIDE ( 366, [Turnover] )
+
+// Slow-moving stock follows the Slow Days slider (180 = the project definition)
+Slow Stock =
+VAR _days = [Slow Days Value]
+RETURN
+SUMX (
+    FILTER (
+        FactVendorProduct,
+        VAR _perDay = FactVendorProduct[sales_qty] / 366
+        RETURN FactVendorProduct[end_units] > 0
+            && ( _perDay = 0 || DIVIDE ( FactVendorProduct[end_units], _perDay ) > _days )
+    ),
+    FactVendorProduct[end_inventory_cost]
+)
+
+Slow Stock %   = DIVIDE ( [Slow Stock], [Year-end Stock] )
+Cash Released  = [Slow Stock] * [Clearance % Value]          // what-if card
+
+
+// ---------------------------------------------------------------------
+//  3. PRICING                                           (folder: 3 Pricing)
+// ---------------------------------------------------------------------
+Below-cost Products =
+COUNTROWS ( FILTER ( FactVendorProduct, FactVendorProduct[sales_qty] > 0 && FactVendorProduct[gross_profit] < 0 ) )
+
+Below-cost Loss =
+- SUMX ( FILTER ( FactVendorProduct, FactVendorProduct[sales_qty] > 0 && FactVendorProduct[gross_profit] < 0 ),
+         FactVendorProduct[gross_profit] )
+
+
+// ---------------------------------------------------------------------
+//  4. VENDOR CONCENTRATION & COMPARISON                  (folder: 4 Vendors)
+// ---------------------------------------------------------------------
+Purchases All Vendors = CALCULATE ( [Purchases], REMOVEFILTERS ( DimVendor ) )
+Purchase Share        = DIVIDE ( [Purchases], [Purchases All Vendors] )
+
+Running Purchase Share =         // Pareto line: vendors ranked by purchases
+VAR _me = [Purchases]
+RETURN DIVIDE (
+    SUMX ( FILTER ( ALL ( DimVendor[vendor_name] ), [Purchases] >= _me ), [Purchases] ),
+    [Purchases All Vendors] )
+
+Top 10 Purchases =
+CALCULATE ( [Purchases], TOPN ( 10, ALL ( DimVendor[vendor_name] ), [Purchases] ) )
+Top 10 Share   = DIVIDE ( [Top 10 Purchases], [Purchases All Vendors] )
+Discount Savings = [Top 10 Purchases] * [Discount % Value]   // what-if card
+
+HHI =
+SUMX ( ALL ( DimVendor[vendor_name] ), POWER ( DIVIDE ( [Purchases], [Purchases All Vendors] ) * 100, 2 ) )
+
+Vendor Rank (Sales) = RANKX ( ALL ( DimVendor[vendor_name] ), [Sales], , DESC, Dense )
+
+Margin vs All Vendors (pts) =
+[Gross Margin %] - CALCULATE ( [Gross Margin %], REMOVEFILTERS ( DimVendor ) )
+Turnover vs All Vendors =
+DIVIDE ( [Turnover], CALCULATE ( [Turnover], REMOVEFILTERS ( DimVendor ) ) ) - 1
+Slow % vs All Vendors (pts) =
+[Slow Stock %] - CALCULATE ( [Slow Stock %], REMOVEFILTERS ( DimVendor ) )
+
+// Calculated COLUMN on DimVendor: size tier (vendors with >= $10K sales)
+Size Tier =
+VAR _s  = CALCULATE ( SUM ( FactVendorProduct[sales_dollars] ) )
+VAR _t  = FILTER ( ADDCOLUMNS ( ALL ( DimVendor ), "@s", CALCULATE ( SUM ( FactVendorProduct[sales_dollars] ) ) ), [@s] >= 10000 )
+VAR _q1 = PERCENTILEX.INC ( _t, [@s], 0.25 )
+VAR _q3 = PERCENTILEX.INC ( _t, [@s], 0.75 )
+RETURN SWITCH ( TRUE (), _s < 10000, "Under $10K", _s >= _q3, "Largest 25%", _s <= _q1, "Smallest 25%", "Middle 50%" )
+
+Avg Vendor Margin =              // each vendor counts once, as in notebook 03
+AVERAGEX ( VALUES ( DimVendor[vendor_name] ), [Gross Margin %] )
+
+
+// ---------------------------------------------------------------------
+//  5. MONTHLY + ABOVE-AVERAGE HIGHLIGHT                  (folder: 5 Monthly)
+// ---------------------------------------------------------------------
+Monthly Sales  = SUM ( FactMonthlySales[sales_dollars] )
+Monthly Units  = SUM ( FactMonthlySales[units] )
+Selected Metric = IF ( SELECTEDVALUE ( Metric[Metric], "Sales" ) = "Units", [Monthly Units], [Monthly Sales] )
+Avg Month      = AVERAGEX ( ALL ( DimMonth ), [Selected Metric] )
+Month Bar Color = IF ( [Selected Metric] > [Avg Month], "#1F6F8B", "#A9C9D5" )   // Columns > fx > Field value
+Months Above Avg = COUNTROWS ( FILTER ( ALL ( DimMonth ), [Selected Metric] > [Avg Month] ) )
+Monthly Caption =
+FORMAT ( [Months Above Avg], "0" ) & " of 12 months beat the monthly average of "
+    & FORMAT ( [Avg Month], IF ( SELECTEDVALUE ( Metric[Metric], "Sales" ) = "Units", "#,0", "$#,0.0,,M" ) )
+
+
+// ---------------------------------------------------------------------
+//  6. TEXT, TITLES, COLOURS                                (folder: 6 Text)
+// ---------------------------------------------------------------------
+Scope Label = IF ( ISFILTERED ( DimVendor[vendor_name] ), SELECTEDVALUE ( DimVendor[vendor_name], "Selected vendors" ), "All vendors" )
+
+Headline =
+IF ( ISFILTERED ( DimVendor[vendor_name] ),
+    [Scope Label] & " sold " & FORMAT ( [Sales], "$#,0.0,,M" ) & " at a " & FORMAT ( [Gross Margin %], "0.0%" )
+        & " margin (" & FORMAT ( [Margin vs All Vendors (pts)] * 100, "+0.0;-0.0" ) & " pts vs all vendors); "
+        & FORMAT ( [Slow Stock %], "0%" ) & " of its year-end stock is slow-moving.",
+    "In 2024 the business sold " & FORMAT ( [Sales], "$#,0.0,,M" ) & " at a " & FORMAT ( [Gross Margin %], "0.0%" )
+        & " gross margin, but " & FORMAT ( [Slow Stock], "$#,0.0,,M" ) & " of its " & FORMAT ( [Year-end Stock], "$#,0.0,,M" )
+        & " year-end stock would take more than " & [Slow Days Value] & " days to sell." )
+
+Turnover Color = IF ( [Turnover] < 4, "#D64545", "#14202B" )
+Slow % Color   = IF ( [Slow Stock %] > 0.3, "#D64545", "#14202B" )
+Delta Color (Margin) = IF ( [Margin vs All Vendors (pts)] >= 0, "#1B9E5A", "#D64545" )
+
+
+// ---------------------------------------------------------------------
+//  7. SVG MEASURES  (Data category = Image URL; use in table/matrix/new card)
+// ---------------------------------------------------------------------
+SVG Sales Bar =
+VAR _max = MAXX ( ALLSELECTED ( DimVendor[vendor_name] ), [Sales] )
+VAR _w = INT ( DIVIDE ( [Sales], _max ) * 160 )
+RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='170' height='14'>"
+    & "<rect y='3' width='160' height='8' rx='4' fill='%23E9EDF2'/>"
+    & "<rect y='3' width='" & _w & "' height='8' rx='4' fill='%231F6F8B'/></svg>"
+
+SVG Slow Stock Split =           // grey = healthy stock, red = slow-moving
+VAR _max = MAXX ( ALLSELECTED ( DimVendor[vendor_name] ), [Year-end Stock] )
+VAR _all = INT ( DIVIDE ( [Year-end Stock], _max ) * 160 )
+VAR _slow = INT ( DIVIDE ( [Slow Stock], _max ) * 160 )
+RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='170' height='14'>"
+    & "<rect y='3' width='" & _all & "' height='8' rx='4' fill='%23C9D1DA'/>"
+    & "<rect y='3' width='" & _slow & "' height='8' rx='4' fill='%23D64545'/></svg>"
+
+SVG Status Dot =                 // traffic light on turnover
+VAR c = SWITCH ( TRUE (), [Turnover] < 4, "%23D64545", [Turnover] < 6, "%23E09F3E", "%231B9E5A" )
+RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14'><circle cx='7' cy='7' r='5' fill='" & c & "'/></svg>"
+
+
+// ---------------------------------------------------------------------
+//  8. ADDITIONS FOR THE REPORT PAGES  (folder: 8 Report helpers)
+// ---------------------------------------------------------------------
+Healthy Stock          = [Year-end Stock] - [Slow Stock]
+Days of Stock          = IF ( [Units Sold] > 0, DIVIDE ( [Year-end Units], [Units Sold] / 366 ) )
+Year-end Units         = SUM ( FactVendorProduct[end_units] )
+Avg Shelf Price        = AVERAGE ( FactVendorProduct[retail_price] )
+Avg Unit Cost          = AVERAGE ( FactVendorProduct[unit_cost] )
+Vendor Rank (Purchases) = RANKX ( ALL ( DimVendor[vendor_name] ), [Purchases], , DESC, Dense )
+Vendor Rank (Slow)     = RANKX ( ALL ( DimVendor[vendor_name] ), [Slow Stock], , DESC, Dense )
+Largest Vendor Margin  = CALCULATE ( [Avg Vendor Margin], DimVendor[Size Tier] = "Largest 25%" )
+Smallest Vendor Margin = CALCULATE ( [Avg Vendor Margin], DimVendor[Size Tier] = "Smallest 25%" )
+Top Product            = CONCATENATEX ( TOPN ( 1, VALUES ( FactVendorProduct[description] ), [Sales] ), FactVendorProduct[description] )
+
+Category Color  = IF ( SELECTEDVALUE ( DimCategory[Category] ) = "Wine", "#8E2C48", "#1F6F8B" )
+Point Color     = IF ( [Turnover] < 4, "#D64545", "#1F6F8B" )
+Band Color      = IF ( SELECTEDVALUE ( FactVendorProduct[Stock Band Order] ) >= 4, "#D64545", "#1F6F8B" )
+Grey Text       = "#5A6878"
+Red             = "#C62F2F"
+Margin Sub Color = IF ( ISFILTERED ( DimVendor[vendor_name] ), IF ( [Margin vs All Vendors (pts)] >= 0, "#15803D", "#C62F2F" ), "#5A6878" )
+Turnover Text Color = IF ( [Turnover] < 4, "#C62F2F", "#14202B" )   // 4.5:1 or better on white
+Slow Text Color = IF ( [Slow Stock %] > 0.3, "#C62F2F", "#14202B" )
+
+// Dynamic chart titles (insight first, numbers from the model)
+Title Monthly  = [Monthly Caption]
+Title Concentration =
+    "Top 10 vendors supply " & FORMAT ( [Top 10 Share], "0%" ) & " of purchases (HHI " & FORMAT ( [HHI], "#,0" ) & ")"
+Title Size Tier =
+    "Largest vendors earn " & FORMAT ( [Largest Vendor Margin], "0.0%" ) & " margin vs " & FORMAT ( [Smallest Vendor Margin], "0.0%" ) & " for the smallest"
+Title Bands =
+    FORMAT ( [Slow Stock], "$#,0.0,,M" ) & " (" & FORMAT ( [Slow Stock %], "0%" ) & ") of stock takes over " & [Slow Days Value] & " days to sell"
+Title Cash =
+    "Clearing " & FORMAT ( [Clearance % Value], "0%" ) & " of slow stock releases " & FORMAT ( [Cash Released], "$#,0.0,,M" ) & " of cash"
+Title Discount =
+    FORMAT ( [Discount % Value], "0.0%" ) & " off the top-10 vendors' prices saves " & FORMAT ( [Discount Savings], "$#,0.0,,M" ) & " a year"
+Title Below Cost =
+    FORMAT ( [Below-cost Products], "#,0" ) & " products were sold below cost, losing " & FORMAT ( [Below-cost Loss], "$#,0" )
+
+Headline Short =
+IF ( ISFILTERED ( DimVendor[vendor_name] ),
+    [Scope Label] & ": " & FORMAT ( [Sales], "$#,0.0,,M" ) & " sales at " & FORMAT ( [Gross Margin %], "0.0%" ) & " margin ("
+        & FORMAT ( [Margin vs All Vendors (pts)] * 100, "+0.0;-0.0" ) & " pts vs all vendors), "
+        & FORMAT ( [Slow Stock %], "0%" ) & " of stock slow-moving",
+    "2024: " & FORMAT ( [Sales], "$#,0.0,,M" ) & " sales at " & FORMAT ( [Gross Margin %], "0.0%" ) & " margin, but "
+        & FORMAT ( [Slow Stock], "$#,0.0,,M" ) & " of " & FORMAT ( [Year-end Stock], "$#,0.0,,M" ) & " stock is slow-moving" )
+
+Focus Chip = IF ( ISFILTERED ( DimVendor[vendor_name] ), "Focused on " & [Scope Label] & "   ✕", "All vendors" )
+Title Category =
+"Spirits sell " & FORMAT ( CALCULATE ( [Sales], DimCategory[Category] = "Spirits" ), "$#,0.0,,M" ) & " at "
+    & FORMAT ( CALCULATE ( [Gross Margin %], DimCategory[Category] = "Spirits" ), "0.0%" ) & " margin; wine "
+    & FORMAT ( CALCULATE ( [Sales], DimCategory[Category] = "Wine" ), "$#,0.0,,M" ) & " at "
+    & FORMAT ( CALCULATE ( [Gross Margin %], DimCategory[Category] = "Wine" ), "0.0%" )
+
+// KPI strip sub-lines
+Sub Sales =
+IF ( ISFILTERED ( DimVendor[vendor_name] ),
+    FORMAT ( [Purchase Share], "0.0%" ) & " of all purchases",
+    FORMAT ( [Products Sold], "#,0" ) & " products from " & FORMAT ( [Vendors], "0" ) & " vendors" )
+Sub Gross Profit = FORMAT ( [Freight], "$#,0.0,,M" ) & " freight (" & FORMAT ( [Freight %], "0.00%" ) & " of purchases)"
+Sub Margin =
+IF ( ISFILTERED ( DimVendor[vendor_name] ),
+    IF ( [Margin vs All Vendors (pts)] >= 0, "▲ ", "▼ " ) & FORMAT ( [Margin vs All Vendors (pts)] * 100, "+0.0;-0.0" ) & " pts vs all vendors",
+    "Largest vendors " & FORMAT ( [Largest Vendor Margin], "0.0%" ) & " · smallest " & FORMAT ( [Smallest Vendor Margin], "0.0%" ) )
+Sub Stock = FORMAT ( [Turnover], "0.0" ) & "x a year · " & FORMAT ( [Days of Inventory], "0" ) & " days of stock"
+Sub Slow = FORMAT ( [Slow Stock %], "0.0%" ) & " of year-end stock"
+Sub Below Cost = FORMAT ( [Below-cost Loss], "$#,0" ) & " lost"
+
+// Recommendations (page 4): every number comes from the model
+Action 1 = "1  Reprice the " & FORMAT ( [Below-cost Products], "#,0" ) & " below-cost products to stop a " & FORMAT ( [Below-cost Loss], "$#,0" ) & " loss."
+Action 2 = "2  Ask the top-10 vendors for volume discounts: " & FORMAT ( [Discount % Value], "0.0%" ) & " is worth " & FORMAT ( [Discount Savings], "$#,0.0,,M" ) & " a year."
+Action 3 = "3  Clear slow stock: " & FORMAT ( [Clearance % Value], "0%" ) & " of it frees " & FORMAT ( [Cash Released], "$#,0.0,,M" ) & " of cash."
+Action 4 = "4  Cap new orders on vendors with turnover under 4x until their stock sells down."
+Action 5 = "5  Reduce dependence: the top vendor supplies " & FORMAT ( CALCULATE ( [Purchase Share], TOPN ( 1, ALL ( DimVendor[vendor_name] ), [Purchases] ) ), "0.0%" ) & " of purchases."
+
+// Report-page tooltip
+Tooltip Margin   = "Gross margin " & FORMAT ( [Gross Margin %], "0.0%" )
+Tooltip Turnover = "Turnover " & FORMAT ( [Turnover], "0.0" ) & "x · " & FORMAT ( [Days of Inventory], "0" ) & " days"
+Tooltip Slow     = "Slow-moving stock " & FORMAT ( [Slow Stock %], "0%" ) & " (" & FORMAT ( [Slow Stock], "$#,0.0,,M" ) & ")"
+Tooltip Top      = "Top product: " & [Top Product]

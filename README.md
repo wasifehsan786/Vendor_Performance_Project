@@ -118,7 +118,7 @@ venv\Scripts\activate            # Windows  (macOS/Linux: source venv/bin/activa
 pip install -r requirements-dev.txt
 
 python run_pipeline.py           # load, check, build tables, run notebooks (about 1 minute)
-pytest                           # 26 tests
+pytest                           # 31 tests
 streamlit run dashboard/app.py   # the dashboard at http://localhost:8501
 ```
 
@@ -132,19 +132,43 @@ src/vendor_analysis/ the pipeline, metrics, data checks and chart style
 notebooks/           01 data quality · 02 SQL summary tables · 03 analysis and recommendations
 dashboard/           Streamlit app (4 pages)
 tests/               unit tests on a hand-checked toy dataset, and dashboard tests
-docs/                requirements (stakeholders, user stories, KPIs, process map) and data dictionary with ERD
+docs/                requirements, data dictionary with ERD, case study, and the DAX measure library
 images/              charts used in this README
-dashboards/          archived Power BI file from version 1 (see note below)
+dashboards/powerbi/  Power BI v2 project (PBIP): semantic model and 7 report pages
+dashboards/themes/   light and dark Power BI themes
+dashboards/archive_v1/  the version 1 Power BI file (archived)
 scripts/             one-off conversion of the original CSVs to Parquet
 ```
 
-## Note on the Power BI file
+## Power BI report (v2)
 
-`dashboards/Vendor_Performance_Dashboard.pbix` is the dashboard from **version 1** of this project. It uses a light theme and version 1's numbers, which this rebuild corrected (profit, freight and the bulk-purchasing result). It is kept as a record of the first version. **Do not quote figures from it**: the Streamlit dashboard and the tables above are the current results.
+`dashboards/powerbi/Vendor_Performance.pbip` is a Power BI project (text files, so every change shows in Git). It reads the CSVs in `data/processed/`, uses a star schema (vendor, category and month dimensions around two fact tables) and 90 DAX measures kept in `docs/dax_measures.dax`. Four pages follow one story, with a hidden drill-through page, a hover-tooltip page and a help page:
+
+1. **Overview**: six KPI cards, each with a comparison, monthly sales, supplier concentration and spirits against wine.
+2. **Vendors**: a margin-against-sales scatter, margin by vendor size and a top-20 scorecard with in-cell bars.
+3. **Inventory and cash**: stock by days needed to sell, with a *slow after (days)* control and a clearance what-if.
+4. **Pricing and actions**: the products sold below cost, margin by price band, a discount what-if and five recommendations whose numbers come from the model.
+
+To open it: install Power BI Desktop, open the `.pbip`, set the `ProjectPath` parameter to your clone of this repository (Transform data, Manage parameters), then Refresh. `dashboards/themes/` holds a light theme (the one used) and a dark one for showcasing.
+
+### Design decisions
+
+- **One question, one audience.** Which suppliers and products make money, and where is cash stuck? Built for the buying team; every page answers one part of it, in the order are we OK, who is good or bad, where is money stuck, what do we do.
+- **Colour means something.** Blue is the main measure, burgundy is wine, and red is used only for problems: slow stock, turnover under 4x and losses. Green is only for improvements. Arrows and labels repeat every colour, so nothing depends on colour alone.
+- **Titles say the finding.** Chart titles are measures, so they update with the filters (for example, "Top 10 vendors supply 65% of purchases").
+- **Every KPI has a comparison**: freight against purchases, margin against all vendors, turnover in days, slow stock as a share of total.
+- **The slow-stock rule is adjustable.** The project defines slow as more than 180 days or no sales; the *slow after (days)* control lets a reader test 90 or 365 days and see every slow-stock number change.
+- **Two levers turn insight into money**: clearing a share of slow stock, and a volume discount from the top-10 vendors.
+- **Accessibility.** Alt text and a reading-order tab sequence on every visual, text contrast of at least 4.5:1, and a help page explaining each term.
+- **Reconciled to the pipeline.** The headline totals are locked by `tests/test_headline_numbers.py`, so the report and the Python results cannot drift apart.
+
+## Note on the first Power BI file
+
+`dashboards/archive_v1/Vendor_Performance_Dashboard.pbix` is the dashboard from **version 1** of this project, kept as a record. It uses version 1's numbers, which this rebuild corrected (profit, freight and the bulk-purchasing result). **Do not quote figures from it**: the v2 report, the Streamlit dashboard and the tables above are the current results.
 
 ## Tools
 
-SQL (DuckDB) · Python (pandas, SciPy, Matplotlib) · Streamlit and Plotly · pytest and GitHub Actions · Jupyter · Power BI (archived v1)
+SQL (DuckDB) · Python (pandas, SciPy, Matplotlib) · Streamlit and Plotly · pytest and GitHub Actions · Jupyter · Power BI (PBIP, DAX)
 
 ## Author
 
