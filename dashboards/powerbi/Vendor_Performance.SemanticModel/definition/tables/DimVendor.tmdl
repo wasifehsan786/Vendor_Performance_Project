@@ -14,23 +14,19 @@ table DimVendor
 		summarizeBy: none
 		sourceColumn: vendor_name
 
-	column 'Size Tier' =
-			VAR _s = CALCULATE ( SUM ( FactVendorProduct[sales_dollars] ) )
-			VAR _t = FILTER ( ADDCOLUMNS ( ALL ( DimVendor ), "@s", CALCULATE ( SUM ( FactVendorProduct[sales_dollars] ) ) ), [@s] >= 10000 )
-			VAR _q1 = PERCENTILEX.INC ( _t, [@s], 0.25 )
-			VAR _q3 = PERCENTILEX.INC ( _t, [@s], 0.75 )
-			RETURN SWITCH ( TRUE (), _s < 10000, "Under $10K", _s >= _q3, "Largest 25%", _s <= _q1, "Smallest 25%", "Middle 50%" )
+	column 'Size Tier'
 		dataType: string
 		lineageTag: dc155043-f7ce-5f4c-8a0d-6795c0b38204
 		summarizeBy: none
+		sourceColumn: Size Tier
 		sortByColumn: 'Size Tier Order'
 
-	column 'Size Tier Order' =
-			SWITCH ( DimVendor[Size Tier], "Largest 25%", 1, "Middle 50%", 2, "Smallest 25%", 3, 4 )
+	column 'Size Tier Order'
 		dataType: int64
 		isHidden
 		lineageTag: 3d182461-939f-5668-be55-9e2dd0c659ed
 		summarizeBy: none
+		sourceColumn: Size Tier Order
 
 	partition DimVendor = m
 		mode: import
@@ -38,9 +34,18 @@ table DimVendor
 				let
 					Source = Csv.Document(File.Contents(ProjectPath & "data\processed\vendor_summary.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
 					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-					Kept = Table.SelectColumns(Headers, {"vendor_number", "vendor_name"}),
-					Typed = Table.TransformColumnTypes(Kept, {{"vendor_number", Int64.Type}, {"vendor_name", type text}}),
-					Named = Table.TransformColumns(Typed, {{"vendor_name", each Text.Proper(Text.Trim(_)), type text}})
+					Kept = Table.SelectColumns(Headers, {"vendor_number", "vendor_name", "sales_dollars"}),
+					Typed = Table.TransformColumnTypes(Kept, {{"vendor_number", Int64.Type}, {"vendor_name", type text}, {"sales_dollars", type number}}, "en-US"),
+					Named = Table.TransformColumns(Typed, {{"vendor_name", each Text.Proper(Text.Trim(_)), type text}}),
+					Eligible = List.Select(Named[sales_dollars], each _ <> null and _ >= 10000),
+					Quartiles = List.Percentile(Eligible, {0.25, 0.75}, [PercentileMode = PercentileMode.ExcelInc]),
+					Tier = Table.AddColumn(Named, "Size Tier", each
+						if [sales_dollars] = null or [sales_dollars] < 10000 then "Under $10K"
+						else if [sales_dollars] >= Quartiles{1} then "Largest 25%"
+						else if [sales_dollars] <= Quartiles{0} then "Smallest 25%"
+						else "Middle 50%", type text),
+					TierOrder = Table.AddColumn(Tier, "Size Tier Order", each List.PositionOf({"Largest 25%", "Middle 50%", "Smallest 25%", "Under $10K"}, [Size Tier]) + 1, Int64.Type),
+					Final = Table.RemoveColumns(TierOrder, {"sales_dollars"})
 				in
-					Named
+					Final
 
