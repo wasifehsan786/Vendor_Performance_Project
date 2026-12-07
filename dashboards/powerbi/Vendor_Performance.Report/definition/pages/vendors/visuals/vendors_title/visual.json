@@ -22,7 +22,7 @@
                     "value": "WHO IS GOOD, WHO IS BAD",
                     "textStyle": {
                       "fontSize": "9pt",
-                      "color": "#5A6878",
+                      "color": "#98A4B3",
                       "fontWeight": "bold"
                     }
                   }
@@ -35,7 +35,7 @@
                     "value": "Which vendors earn margin, and which turn stock slowly?",
                     "textStyle": {
                       "fontSize": "15pt",
-                      "color": "#14202B",
+                      "color": "#E7ECF1",
                       "fontWeight": "bold"
                     }
                   }

@@ -198,7 +198,7 @@ table _Measures
 		formatString: #,0
 		displayFolder: 5 Monthly
 
-	measure 'Month Bar Color' = IF ( [Selected Metric] > [Avg Month], "#1F6F8B", "#A9C9D5" )
+	measure 'Month Bar Color' = IF ( [Selected Metric] > [Avg Month], "#4FB3D9", "#2E5566" )
 		lineageTag: 7b3099e8-8452-5b0b-a470-71c0d23b0c0d
 		displayFolder: 5 Monthly
 
@@ -228,15 +228,15 @@ table _Measures
 		lineageTag: e1b4360c-0c74-50db-ab55-09b06829cc67
 		displayFolder: 6 Text
 
-	measure 'Turnover Color' = IF ( [Turnover] < 4, "#D64545", "#14202B" )
+	measure 'Turnover Color' = IF ( [Turnover] < 4, "#FF6B6B", "#E7ECF1" )
 		lineageTag: 4a931bf4-91a8-5a30-9742-e4a74db27564
 		displayFolder: 6 Text
 
-	measure 'Slow % Color' = IF ( [Slow Stock %] > 0.3, "#D64545", "#14202B" )
+	measure 'Slow % Color' = IF ( [Slow Stock %] > 0.3, "#FF6B6B", "#E7ECF1" )
 		lineageTag: 993a8f26-3a04-55ff-b643-20c1cf0a1bc3
 		displayFolder: 6 Text
 
-	measure 'Delta Color (Margin)' = IF ( [Margin vs All Vendors (pts)] >= 0, "#1B9E5A", "#D64545" )
+	measure 'Delta Color (Margin)' = IF ( [Margin vs All Vendors (pts)] >= 0, "#3DDC84", "#FF6B6B" )
 		lineageTag: f45fb1a1-ee88-50d0-964e-ad1588355054
 		displayFolder: 6 Text
 
@@ -244,8 +244,8 @@ table _Measures
 			VAR _max = MAXX ( ALLSELECTED ( DimVendor[vendor_name] ), [Sales] )
 			VAR _w = INT ( DIVIDE ( [Sales], _max ) * 160 )
 			RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='170' height='14'>"
-			& "<rect y='3' width='160' height='8' rx='4' fill='%23E9EDF2'/>"
-			& "<rect y='3' width='" & _w & "' height='8' rx='4' fill='%231F6F8B'/></svg>"
+			& "<rect y='3' width='160' height='8' rx='4' fill='%2326303D'/>"
+			& "<rect y='3' width='" & _w & "' height='8' rx='4' fill='%234FB3D9'/></svg>"
 		lineageTag: 7b0faf09-210b-571e-8f6e-c9f199ba95be
 		displayFolder: 7 SVG
 		dataCategory: ImageUrl
@@ -255,14 +255,14 @@ table _Measures
 			VAR _all = INT ( DIVIDE ( [Year-end Stock], _max ) * 160 )
 			VAR _slow = INT ( DIVIDE ( [Slow Stock], _max ) * 160 )
 			RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='170' height='14'>"
-			& "<rect y='3' width='" & _all & "' height='8' rx='4' fill='%23C9D1DA'/>"
-			& "<rect y='3' width='" & _slow & "' height='8' rx='4' fill='%23D64545'/></svg>"
+			& "<rect y='3' width='" & _all & "' height='8' rx='4' fill='%232F3A48'/>"
+			& "<rect y='3' width='" & _slow & "' height='8' rx='4' fill='%23FF6B6B'/></svg>"
 		lineageTag: 719bd7a9-406c-54af-91e8-09de58968e42
 		displayFolder: 7 SVG
 		dataCategory: ImageUrl
 
 	measure 'SVG Status Dot' =
-			VAR c = SWITCH ( TRUE (), [Turnover] < 4, "%23D64545", [Turnover] < 6, "%23E09F3E", "%231B9E5A" )
+			VAR c = SWITCH ( TRUE (), [Turnover] < 4, "%23FF6B6B", [Turnover] < 6, "%23F2A541", "%233DDC84" )
 			RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14'><circle cx='7' cy='7' r='5' fill='" & c & "'/></svg>"
 		lineageTag: 7e404729-6058-5eab-bdd9-d0c7714d5859
 		displayFolder: 7 SVG
@@ -309,35 +309,35 @@ table _Measures
 		lineageTag: 394ef47a-84bc-5c5d-83de-265d61dc013e
 		displayFolder: 8 Report helpers
 
-	measure 'Category Color' = IF ( SELECTEDVALUE ( DimCategory[Category] ) = "Wine", "#8E2C48", "#1F6F8B" )
+	measure 'Category Color' = IF ( SELECTEDVALUE ( DimCategory[Category] ) = "Wine", "#E0607E", "#4FB3D9" )
 		lineageTag: 9260e4ac-80a4-5dc4-8a4c-5a7202e7e09a
 		displayFolder: 6 Text
 
-	measure 'Point Color' = IF ( [Turnover] < 4, "#D64545", "#1F6F8B" )
+	measure 'Point Color' = IF ( [Turnover] < 4, "#FF6B6B", "#4FB3D9" )
 		lineageTag: 903de6c8-2af5-53de-988b-19da3bb7a78e
 		displayFolder: 6 Text
 
-	measure 'Band Color' = IF ( SELECTEDVALUE ( FactVendorProduct[Stock Band Order] ) >= 4, "#D64545", "#1F6F8B" )
+	measure 'Band Color' = IF ( SELECTEDVALUE ( FactVendorProduct[Stock Band Order] ) >= 4, "#FF6B6B", "#4FB3D9" )
 		lineageTag: 5ec940ff-b80b-5f4d-bf25-d3ccd53323ff
 		displayFolder: 6 Text
 
-	measure 'Grey Text' = "#5A6878"
+	measure 'Grey Text' = "#98A4B3"
 		lineageTag: 62f230e5-4d6e-5dcb-ac64-aa90b70aa2bf
 		displayFolder: 6 Text
 
-	measure Red = "#C62F2F"
+	measure Red = "#FF6B6B"
 		lineageTag: 7c3de07b-348c-520e-b2f9-414b2107a665
 		displayFolder: 6 Text
 
-	measure 'Margin Sub Color' = IF ( ISFILTERED ( DimVendor[vendor_name] ), IF ( [Margin vs All Vendors (pts)] >= 0, "#15803D", "#C62F2F" ), "#5A6878" )
+	measure 'Margin Sub Color' = IF ( ISFILTERED ( DimVendor[vendor_name] ), IF ( [Margin vs All Vendors (pts)] >= 0, "#3DDC84", "#FF6B6B" ), "#98A4B3" )
 		lineageTag: 4863d0a7-1328-580e-b4b3-c5d0f6daaedc
 		displayFolder: 6 Text
 
-	measure 'Turnover Text Color' = IF ( [Turnover] < 4, "#C62F2F", "#14202B" )
+	measure 'Turnover Text Color' = IF ( [Turnover] < 4, "#FF6B6B", "#E7ECF1" )
 		lineageTag: 6e8dfbc4-3ceb-5f53-a89b-b39109d4f4a2
 		displayFolder: 6 Text
 
-	measure 'Slow Text Color' = IF ( [Slow Stock %] > 0.3, "#C62F2F", "#14202B" )
+	measure 'Slow Text Color' = IF ( [Slow Stock %] > 0.3, "#FF6B6B", "#E7ECF1" )
 		lineageTag: c41a108b-e90b-537e-ab2e-58d26b8c68d5
 		displayFolder: 6 Text
 
@@ -394,11 +394,11 @@ table _Measures
 	measure 'Sub Sales' =
 			IF ( ISFILTERED ( DimVendor[vendor_name] ),
 			FORMAT ( [Purchase Share], "0.0%" ) & " of all purchases",
-			FORMAT ( [Products Sold], "#,0" ) & " products from " & FORMAT ( [Vendors], "0" ) & " vendors" )
+			FORMAT ( [Products Sold], "#,0" ) & " products · " & FORMAT ( [Vendors], "0" ) & " vendors" )
 		lineageTag: aa3e94ea-e216-5075-a187-d2b29e290540
 		displayFolder: 6 Text
 
-	measure 'Sub Gross Profit' = FORMAT ( ( [Freight] ) / 1000000, "$#,0.0" ) & "M" & " freight (" & FORMAT ( [Freight %], "0.00%" ) & " of purchases)"
+	measure 'Sub Gross Profit' = FORMAT ( ( [Freight] ) / 1000000, "$#,0.0" ) & "M freight · " & FORMAT ( [Freight %], "0.00%" )
 		lineageTag: 490dfa6d-c3b8-5e69-a629-638eabbc86ed
 		displayFolder: 6 Text
 
@@ -421,23 +421,27 @@ table _Measures
 		lineageTag: fba33b18-ac19-54c7-8075-97dfe0752000
 		displayFolder: 6 Text
 
-	measure 'Action 1' = "1  Reprice the " & FORMAT ( [Below-cost Products], "#,0" ) & " below-cost products to stop a " & FORMAT ( [Below-cost Loss], "$#,0" ) & " loss."
+	measure 'Action Text' = SWITCH ( SELECTEDVALUE ( 'Action Step'[Step] ), 1, [Action 1], 2, [Action 2], 3, [Action 3], 4, [Action 4], 5, [Action 5] )
+		lineageTag: c586d385-4bcb-5277-8622-49f3598d82c3
+		displayFolder: 6 Text
+
+	measure 'Action 1' = "Reprice the " & FORMAT ( [Below-cost Products], "#,0" ) & " below-cost products to stop a " & FORMAT ( [Below-cost Loss], "$#,0" ) & " loss."
 		lineageTag: ef5fb75e-ea90-51cb-9d6b-dab109be7dc5
 		displayFolder: 6 Text
 
-	measure 'Action 2' = "2  Ask the top-10 vendors for volume discounts: " & FORMAT ( [Discount % Value], "0.0%" ) & " is worth " & FORMAT ( ( [Discount Savings] ) / 1000000, "$#,0.0" ) & "M" & " a year."
+	measure 'Action 2' = "Ask the top-10 vendors for volume discounts: " & FORMAT ( [Discount % Value], "0.0%" ) & " is worth " & FORMAT ( ( [Discount Savings] ) / 1000000, "$#,0.0" ) & "M" & " a year."
 		lineageTag: 1d1156b6-81f9-545c-9638-19df9e5419d0
 		displayFolder: 6 Text
 
-	measure 'Action 3' = "3  Clear slow stock: " & FORMAT ( [Clearance % Value], "0%" ) & " of it frees " & FORMAT ( ( [Cash Released] ) / 1000000, "$#,0.0" ) & "M" & " of cash."
+	measure 'Action 3' = "Clear slow stock: " & FORMAT ( [Clearance % Value], "0%" ) & " of it frees " & FORMAT ( ( [Cash Released] ) / 1000000, "$#,0.0" ) & "M" & " of cash."
 		lineageTag: ae814b10-ab75-53b2-882e-e5170c32aad5
 		displayFolder: 6 Text
 
-	measure 'Action 4' = "4  Cap new orders on vendors with turnover under 4x until their stock sells down."
+	measure 'Action 4' = "Cap new orders on vendors with turnover under 4x until their stock sells down."
 		lineageTag: aaeda7e4-3e24-58b9-a4b5-9f5dfa9e5665
 		displayFolder: 6 Text
 
-	measure 'Action 5' = "5  Reduce dependence: the top vendor supplies " & FORMAT ( CALCULATE ( [Purchase Share], TOPN ( 1, ALL ( DimVendor[vendor_name] ), [Purchases] ) ), "0.0%" ) & " of purchases."
+	measure 'Action 5' = "Reduce dependence: the top vendor supplies " & FORMAT ( CALCULATE ( [Purchase Share], TOPN ( 1, ALL ( DimVendor[vendor_name] ), [Purchases] ) ), "0.0%" ) & " of purchases."
 		lineageTag: 4bd4da03-c6aa-5144-8b28-407e31a24f1c
 		displayFolder: 6 Text
 

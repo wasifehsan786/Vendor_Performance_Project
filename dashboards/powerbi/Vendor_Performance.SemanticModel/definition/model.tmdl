@@ -16,6 +16,7 @@ ref table 'Slow Days'
 ref table 'Clearance %'
 ref table 'Discount %'
 ref table Metric
+ref table 'Action Step'
 
 queryGroup Parameters
 

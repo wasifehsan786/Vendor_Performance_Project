@@ -22,7 +22,7 @@
                     "value": "WHAT DO WE DO",
                     "textStyle": {
                       "fontSize": "9pt",
-                      "color": "#5A6878",
+                      "color": "#98A4B3",
                       "fontWeight": "bold"
                     }
                   }
@@ -35,7 +35,7 @@
                     "value": "Which prices to fix, and what is each action worth?",
                     "textStyle": {
                       "fontSize": "15pt",
-                      "color": "#14202B",
+                      "color": "#E7ECF1",
                       "fontWeight": "bold"
                     }
                   }

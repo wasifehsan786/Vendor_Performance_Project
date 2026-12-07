@@ -22,7 +22,7 @@
                     "value": "Pick a category or vendor at the top; every page follows. Select a bar, dot or table row to focus a vendor. Right-click a vendor and choose Drill through, then Vendor detail. Reset returns to the full view.",
                     "textStyle": {
                       "fontSize": "11pt",
-                      "color": "#14202B"
+                      "color": "#E7ECF1"
                     }
                   }
                 ],

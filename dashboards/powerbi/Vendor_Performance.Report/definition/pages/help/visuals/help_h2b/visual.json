@@ -22,7 +22,7 @@
                     "value": "Year-end stock that would take longer than the chosen number of days to sell at the 2024 sales rate, or that did not sell at all. The default is 180 days.",
                     "textStyle": {
                       "fontSize": "11pt",
-                      "color": "#14202B"
+                      "color": "#E7ECF1"
                     }
                   }
                 ],

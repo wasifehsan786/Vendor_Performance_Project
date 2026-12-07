@@ -22,7 +22,7 @@
                     "value": "Cost of goods sold divided by average inventory at cost. Under 4x a year is flagged red.",
                     "textStyle": {
                       "fontSize": "11pt",
-                      "color": "#14202B"
+                      "color": "#E7ECF1"
                     }
                   }
                 ],
