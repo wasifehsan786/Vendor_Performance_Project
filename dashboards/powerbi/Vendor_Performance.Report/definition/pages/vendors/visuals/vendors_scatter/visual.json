@@ -121,26 +121,6 @@
             ]
           }
         }
-      ],
-      "categoryAxis": [
-        {
-          "properties": {
-            "axisScale": {
-              "expr": {
-                "Literal": {
-                  "Value": "'log'"
-                }
-              }
-            },
-            "start": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000D"
-                }
-              }
-            }
-          }
-        }
       ]
     },
     "drillFilterOtherVisuals": true,
@@ -199,7 +179,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sales on a log scale, margin up, bubble size = year-end stock; right-click for vendor detail'"
+                  "Value": "'Sales across, margin up, bubble size = year-end stock; right-click for vendor detail'"
                 }
               }
             },
