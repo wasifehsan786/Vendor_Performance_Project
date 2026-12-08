@@ -1,5 +1,0 @@
-# Power BI local files (rebuilt on refresh, not source)
-.pbi/localSettings.json
-.pbi/cache.abf
-**/.pbi/localSettings.json
-**/.pbi/cache.abf

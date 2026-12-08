@@ -1,5 +1,0 @@
-expression ProjectPath = "D:\Wasif\MS Business Analytics\Projects\Vendor_Performance_Project\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
-	lineageTag: 45df5962-4f60-5bc1-ac57-bd286f7ea278
-	queryGroup: Parameters
-
-	annotation PBI_ResultType = Text

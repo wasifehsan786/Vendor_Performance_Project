@@ -134,22 +134,20 @@ dashboard/           Streamlit app (4 pages)
 tests/               unit tests on a hand-checked toy dataset, and dashboard tests
 docs/                requirements, data dictionary with ERD, case study, and the DAX measure library
 images/              charts used in this README
-dashboards/powerbi/  Power BI v2 project (PBIP): semantic model and 7 report pages
-dashboards/themes/   light and dark Power BI themes
-dashboards/archive_v1/  the version 1 Power BI file (archived)
+dashboards/          the Power BI report: Vendor_Performance.pbix (data model and 7 pages in one file)
 scripts/             one-off conversion of the original CSVs to Parquet
 ```
 
 ## Power BI report (v2)
 
-`dashboards/powerbi/Vendor_Performance.pbip` is a Power BI project (text files, so every change shows in Git). It reads the CSVs in `data/processed/`, uses a star schema (vendor, category and month dimensions around two fact tables) and 90 DAX measures kept in `docs/dax_measures.dax`. Four pages follow one story, with a hidden drill-through page, a hover-tooltip page and a help page:
+`dashboards/Vendor_Performance.pbix` is a single Power BI file with the data model, theme and data inside it. It is built from the CSVs in `data/processed/`, uses a star schema (vendor, category and month dimensions around two fact tables) and 90 DAX measures kept in `docs/dax_measures.dax`. Four pages follow one story, with a hidden drill-through page, a hover-tooltip page and a help page:
 
 1. **Overview**: six KPI cards, each with a comparison, monthly sales, supplier concentration and spirits against wine.
 2. **Vendors**: a margin-against-sales scatter, margin by vendor size and a top-20 scorecard with in-cell bars.
-3. **Inventory and cash**: stock by days needed to sell, with a *slow after (days)* control and a clearance what-if.
-4. **Pricing and actions**: the products sold below cost, margin by price band, a discount what-if and five recommendations whose numbers come from the model.
+3. **Inventory**: stock by days needed to sell, with a *slow after (days)* control and a clearance what-if.
+4. **Pricing**: the products sold below cost, margin by price band, a discount what-if and five recommendations whose numbers come from the model.
 
-To open it: install Power BI Desktop, open the `.pbip`, set the `ProjectPath` parameter to your clone of this repository (Transform data, Manage parameters), then Refresh. `dashboards/themes/` holds a light theme (the one used) and a dark one for showcasing.
+To open it: install Power BI Desktop and open the `.pbix`; the data is already inside, so it works straight away. To reload the data from your own clone, set the `ProjectPath` parameter (Transform data, Manage parameters) to the repository folder, then Refresh.
 
 ### Design decisions
 
@@ -162,13 +160,9 @@ To open it: install Power BI Desktop, open the `.pbip`, set the `ProjectPath` pa
 - **Accessibility.** Alt text and a reading-order tab sequence on every visual, text contrast of at least 4.5:1, and a help page explaining each term.
 - **Reconciled to the pipeline.** The headline totals are locked by `tests/test_headline_numbers.py`, so the report and the Python results cannot drift apart.
 
-## Note on the first Power BI file
-
-`dashboards/archive_v1/Vendor_Performance_Dashboard.pbix` is the dashboard from **version 1** of this project, kept as a record. It uses version 1's numbers, which this rebuild corrected (profit, freight and the bulk-purchasing result). **Do not quote figures from it**: the v2 report, the Streamlit dashboard and the tables above are the current results.
-
 ## Tools
 
-SQL (DuckDB) · Python (pandas, SciPy, Matplotlib) · Streamlit and Plotly · pytest and GitHub Actions · Jupyter · Power BI (PBIP, DAX)
+SQL (DuckDB) · Python (pandas, SciPy, Matplotlib) · Streamlit and Plotly · pytest and GitHub Actions · Jupyter · Power BI (DAX)
 
 ## Author
 
