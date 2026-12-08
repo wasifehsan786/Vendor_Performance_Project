@@ -173,7 +173,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Months above the monthly average are dark'"
+                  "Value": "'Bright bars are months above the monthly average'"
                 }
               }
             },

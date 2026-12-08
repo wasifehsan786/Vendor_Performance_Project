@@ -157,7 +157,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "7D"
+                  "Value": "3D"
                 }
               }
             },

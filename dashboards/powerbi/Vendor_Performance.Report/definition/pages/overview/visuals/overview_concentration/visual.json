@@ -180,7 +180,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top 8 vendors by share of purchases; select a bar to focus'"
+                  "Value": "'Top 7 vendors by share of purchases; select a bar to focus'"
                 }
               }
             },
@@ -277,7 +277,7 @@
                   },
                   "Right": {
                     "Literal": {
-                      "Value": "8L"
+                      "Value": "7L"
                     }
                   }
                 }
