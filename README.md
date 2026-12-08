@@ -147,6 +147,12 @@ scripts/             one-off conversion of the original CSVs to Parquet
 3. **Inventory**: stock by days needed to sell, with a *slow after (days)* control and a clearance what-if.
 4. **Pricing**: the products sold below cost, margin by price band, a discount what-if and five recommendations whose numbers come from the model.
 
+![Power BI report, Overview page](images/powerbi_overview.png)
+
+| Vendors | Inventory | Pricing |
+|---|---|---|
+| ![Vendors page](images/powerbi_vendors.png) | ![Inventory page](images/powerbi_inventory.png) | ![Pricing page](images/powerbi_pricing.png) |
+
 To open it: install Power BI Desktop and open the `.pbix`; the data is already inside, so it works straight away. To reload the data from your own clone, set the `ProjectPath` parameter (Transform data, Manage parameters) to the repository folder, then Refresh.
 
 ### Design decisions
